@@ -103,14 +103,18 @@ export function renderResults(root: HTMLElement, save: ScoredSave, opts: { back:
         clearTimers();
         fillLadder(entries.length);
         say('Which makes a grand total of…', 'thinking');
-        const t0 = performance.now();
+        // count up from 0; the clock starts at the first frame, and a later step (or skipping) stops it
+        const myStep = step;
+        let t0 = -1;
         const dur = rm ? 1 : 2200;
         const frame = (t: number) => {
-          if (!alive) return;
-          const k = Math.min(1, (t - t0) / dur);
+          if (!alive || step !== myStep) return;
+          if (t0 < 0) t0 = t;
+          const k = Math.max(0, Math.min(1, (t - t0) / dur));
           totalEl.textContent = `${Math.round(total * k)}`;
           if (k < 1) requestAnimationFrame(frame);
         };
+        totalEl.textContent = '0';
         requestAnimationFrame(frame);
       },
       wait: 4000,

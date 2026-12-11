@@ -1,0 +1,9 @@
+/* Day 23: sleigh run */
+.sr { padding: 10px 0 0; display: flex; flex-direction: column; gap: 8px; touch-action: none; user-select: none; -webkit-user-select: none; }
+.sr > * { flex-shrink: 0; }
+.sr-hud { display: flex; justify-content: space-between; align-items: center; padding: 0 16px; }
+.sr-stars { font-family: var(--head); font-size: 16px; color: var(--gold); }
+.sr-clean { font-size: 14px; font-weight: 800; color: var(--mint); }
+.sr-stage { position: relative; }
+.sr-canvas { display: block; touch-action: none; background: linear-gradient(#0B1026, #1B2A5E 70%, #34457F); }
+.sr-overlay { position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; padding: 24px; text-align: center; pointer-events: none; }

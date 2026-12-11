@@ -10,6 +10,10 @@ Things that are known and deliberately not urgent. Design decisions live in [DEC
 - Escape does not close the hint and code sheets on desktop.
 - The app icon: Pip's dark body is hard to see on the dark background.
 
+- **Day 14 (Snowflake Catch) difficulty:** nobody has won a normal-mode round yet. The build script's test bot reached 15 of 20; the mug was widened afterwards. Play it once on a phone and tell me if 20 is too many.
+- **Day 23 (Sleigh Run)** is the second real-time game and needs the same check on a phone.
+- **Personal content** for days 13 and 24, the names and the closing message: see [CONTENT_TODO.md](CONTENT_TODO.md).
+
 ## Printing
 
 - First full-size box (plate 1): confirm four latches on one box, the finger scallops and the sticker groove.

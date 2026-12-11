@@ -1,0 +1,16 @@
+/* Day 21: emoji movie night */
+.eq { padding: 12px 16px 20px; display: flex; flex-direction: column; gap: 10px; }
+.eq > * { flex-shrink: 0; }
+.eq-top { display: flex; align-items: center; justify-content: space-between; gap: 10px; }
+.eq-label { font-family: var(--head); font-size: 12px; color: var(--mist); margin: 0 0 8px; }
+.eq-emoji { font-size: 44px; line-height: 1.15; letter-spacing: 4px; font-family: 'Apple Color Emoji', 'Segoe UI Emoji', 'Noto Color Emoji', sans-serif; }
+.eq-cane svg { display: block; image-rendering: pixelated; }
+.eq-cane.spin svg { animation: canespin 0.9s ease-in-out; }
+@keyframes canespin { 50% { transform: rotate(180deg) scale(1.1); } 100% { transform: rotate(360deg); } }
+.eq-options { display: flex; flex-direction: column; gap: 10px; }
+.eq-opt { justify-content: flex-start; text-align: left; }
+.eq-opt.out { opacity: 0.35; text-decoration: line-through; }
+.eq-opt.right { background: var(--mint); color: var(--night); box-shadow: 0 4px 0 #3f9a5d; opacity: 1; }
+@media (prefers-reduced-motion: reduce) { .eq-cane.spin svg { animation: none; } }
+.eq-top > div:first-child { flex: 1; min-width: 0; }
+.eq-emoji { font-size: 40px; white-space: nowrap; letter-spacing: 0; }

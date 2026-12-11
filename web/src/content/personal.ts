@@ -36,3 +36,32 @@ export const quiz13: QuizQuestion[] = [
   // TODO(personal): question 8
   { question: 'What is our song?', options: ['The one from the car', 'The one from the party', 'We have three', "We're still arguing about it"], answer: 0 },
 ];
+
+export interface Moment {
+  title: string;
+  when: string;
+  note: string; // a line from {me}
+}
+
+// Day 24 "This Is Us": six moments, in true chronological order (the game shuffles them).
+export const timeline24: Moment[] = [
+  // TODO(personal): moment 1
+  { title: 'The day we met', when: 'Spring, year one', note: 'I knew within about four minutes.' },
+  // TODO(personal): moment 2
+  { title: 'Our first date', when: 'A week later', note: 'I changed my shirt three times.' },
+  // TODO(personal): moment 3
+  { title: 'Our first trip', when: 'That summer', note: 'We got lost and it was the best part.' },
+  // TODO(personal): moment 4
+  { title: 'The great kitchen disaster', when: 'The first winter', note: 'We do not speak of the lasagne.' },
+  // TODO(personal): moment 5
+  { title: 'The best surprise', when: 'Last year', note: "Your face. I'd do it again every day." },
+  // TODO(personal): moment 6
+  { title: 'This Christmas', when: 'Right now', note: 'And you solved a whole advent calendar.' },
+];
+
+// Day 24: the note that appears when the timeline has become a heart. {me} is myName.
+export const day24Note: string[] = [
+  'TODO(personal): a few lines for the very end.',
+  'Thank you for playing along with a penguin for two weeks.',
+  'Merry Christmas. — {me}',
+];

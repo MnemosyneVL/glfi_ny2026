@@ -7,7 +7,7 @@ import { motifSprites } from '../src/art/motifs';
 import { registry } from '../src/games/registry';
 import { stopSprites } from '../src/art/stops';
 import { hiddenWord, normaliseAnswer } from '../src/games/adventure/logic';
-import { quiz13 } from '../src/content/personal';
+import { quiz13, timeline24, day24Note } from '../src/content/personal';
 import { NUMBER_WORDS } from '../src/games/cipher/logic';
 
 const errors: string[] = [];
@@ -93,6 +93,13 @@ quiz13.forEach((q, i) => {
     if (!c.lines[0].text.split(/\s+/).includes(word)) fail(`D17: line 1 must contain ${word} (line 2's shift is ${c.lines[1].shift})`);
   }
 }
+
+// Day 24 timeline: six moments with title, when and note; a closing note.
+if (timeline24.length !== 6) fail(`timeline24: expected 6 moments, found ${timeline24.length}`);
+timeline24.forEach((m, i) => {
+  if (!m.title?.trim() || !m.when?.trim() || !m.note?.trim()) fail(`timeline24[${i + 1}]: title, when and note must all be filled in`);
+});
+if (!day24Note.length || day24Note.every((l) => !l.trim())) fail('day24Note is empty');
 
 for (let i = 1; i < entries.length; i++) {
   if (entries[i].date < entries[i - 1].date) fail(`dates out of sequence at ${entries[i].id}`);

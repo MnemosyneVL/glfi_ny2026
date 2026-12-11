@@ -14,6 +14,11 @@ import { createStory } from './story/story';
 import { createCipher } from './cipher/cipher';
 import { createSpot } from './spot/spot';
 import { createSimon } from './simon/simon';
+import { createLogic } from './logic/logic-game';
+import { createEmojiQuiz } from './emojiquiz/emojiquiz';
+import { createSlide } from './slide/slide';
+import { createSleigh } from './sleigh/sleigh';
+import { createTimeline } from './timeline/timeline';
 
 export const registry: Record<string, GameFactory> = {
   placeholder: createPlaceholder,
@@ -31,4 +36,9 @@ export const registry: Record<string, GameFactory> = {
   cipher: createCipher,
   spot: createSpot,
   simon: createSimon,
+  logic: createLogic,
+  'emoji-quiz': createEmojiQuiz,
+  slide: createSlide,
+  sleigh: createSleigh,
+  timeline: createTimeline,
 };

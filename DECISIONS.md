@@ -80,3 +80,19 @@ Owner's verdict: screen interactions fine, jigsaw great. Three changes followed 
 - **The five chapters keep the brief's puzzle types, re-skinned:** hidden word in a note (now a message in a bottle), rotate-the-pipes (hot cocoa to thaw a boathouse door), three riddles for a 3-digit number (the captain's log), a liar with a fixed pattern (the parrot, who fibs every second answer), and a finale that combines the clues (dig with the compass, then number + password on the chest).
 - **Chain of clues:** COMPASS (A1), the compass (A2), 586 (A3), BARNACLE (A4), all used in A5. A5 shows a "Your clues" strip, so nothing has to be remembered between sessions.
 - **Jigsaw page-scroll while dragging:** a scroll lock during play is attempted; the item stays in [TODO.md](TODO.md) until checked on a real phone, as the owner asked.
+
+## Phase 3: the puzzles for days 12 to 24
+
+Specs with every rule and line of text: [days12-15.md](design/puzzles/days12-15.md), [days16-19.md](design/puzzles/days16-19.md), [days20-24.md](design/puzzles/days20-24.md).
+
+- **Built and published in three batches in date order** (12–15, 16–19, 20–24), so the earliest days were live first.
+- **No box motif appears inside a game as a game piece.** A bell or a star used as a card face or a pickup would look like a hint toward the wrong box. Each game shows only its own motif, at the end. For the same reason the tree icon lost its star, the memory cards use eight non-motif pictures, and the Day 18 scene contains no tree, bell or candle.
+- **Nothing can block her.** Every game has free retries, an easy mode on hint 2 that does not reset progress, and hint 3 names the box. The two arcade games (14, 23) cannot be lost: Day 14 slows down after every missed round, Day 23 has no game over.
+- **Bonus stars on days 14, 15, 19 and 23**, as in the brief.
+- **A recurring cast:** the elves Bramble, Fizzwick and Dottie appear in Day 12 (Dottie is the cookie thief), get a cameo in Day 16, and return in Day 20.
+- **Day 13 and Day 24 are the personal days.** Their content lives in `web/src/content/personal.ts` with playable placeholders; what the owner must supply is listed in [CONTENT_TODO.md](CONTENT_TODO.md).
+- **Day 17** uses a two-line shift cipher where the first decoded line gives the wheel setting for the second, so it is more than trying 26 positions once.
+- **Day 20's logic puzzle** has four clues and exactly one solution (verified by brute force in the tests); a fifth, redundant clue is held back for easy mode.
+- **Day 21** uses film titles only, with emoji chosen to avoid joined sequences and flags that some phones do not draw.
+- **Day 22** always shows a small picture of the goal; easy mode adds tile numbers and a "Show me a move" button backed by a solver.
+- **Day 24** ends on a note from the owner and then leads into the results ceremony.

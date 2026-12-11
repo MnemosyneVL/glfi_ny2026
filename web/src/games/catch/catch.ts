@@ -14,18 +14,20 @@ interface Pop { x: number; y: number; text: string; age: number; color: string }
 const PIP = 56; // drawn size of Pip with his mug
 const ITEM = 26; // drawn size of a falling item
 
-function spriteCanvas(s: Sprite, size: number, dpr: number): HTMLCanvasElement {
+export function spriteCanvas(s: Sprite, size: number, dpr: number, height = size): HTMLCanvasElement {
+  // size = drawn width; height defaults to square
   const c = document.createElement('canvas');
-  const n = s.rows.length;
-  c.width = c.height = Math.ceil(size * dpr);
+  c.width = Math.ceil(size * dpr);
+  c.height = Math.ceil(height * dpr);
   const g = c.getContext('2d')!;
-  const px = (size * dpr) / n;
+  const pxw = (size * dpr) / s.rows[0].length;
+  const pxh = (height * dpr) / s.rows.length;
   s.rows.forEach((row, y) => {
     [...row].forEach((ch, x) => {
       const col = (s.palette as Record<string, string>)[ch];
       if (!col) return;
       g.fillStyle = col;
-      g.fillRect(Math.floor(x * px), Math.floor(y * px), Math.ceil(px), Math.ceil(px));
+      g.fillRect(Math.floor(x * pxw), Math.floor(y * pxh), Math.ceil(pxw), Math.ceil(pxh));
     });
   });
   return c;

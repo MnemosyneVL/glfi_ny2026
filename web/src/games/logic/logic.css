@@ -1,0 +1,28 @@
+/* Day 20: elf logic */
+.lg { padding: 10px 12px 20px; display: flex; flex-direction: column; gap: 8px; }
+.lg > * { flex-shrink: 0; }
+.lg-row { display: flex; gap: 8px; align-items: center; background: var(--panel); border-radius: 14px; padding: 6px 8px; box-shadow: 0 0 0 2px transparent; }
+.lg-row.wrong { box-shadow: 0 0 0 2px var(--berry); }
+.lg-elf { display: flex; flex-direction: column; align-items: center; width: 58px; flex: none; }
+.lg-elf svg { display: block; image-rendering: pixelated; }
+.lg-name { font-size: 13px; font-weight: 800; }
+.lg-pickers { flex: 1; display: flex; flex-direction: column; gap: 4px; min-width: 0; }
+.lg-chips { display: grid; grid-template-columns: repeat(3, 1fr); gap: 4px; }
+.lg-chip { min-height: 44px; border: 2px solid transparent; border-radius: 10px; background: var(--panel-2); color: var(--snow); cursor: pointer;
+  display: flex; align-items: center; justify-content: center; gap: 2px; padding: 2px; font: inherit; touch-action: manipulation; }
+.lg-chip svg { display: block; image-rendering: pixelated; }
+.lg-chip.on { border-color: var(--gold); background: #2A3566; }
+.lg-gift-word { font-size: 12px; font-weight: 700; }
+.lg-clue-card { padding: 10px 12px; }
+.lg-clue-title { font-family: var(--head); font-size: 12px; color: var(--gold); margin: 0 0 4px; }
+.lg-clues { margin: 0; padding-left: 1.3em; display: flex; flex-direction: column; gap: 4px; font-size: 15px; }
+.lg-extra { color: var(--gold); }
+.lg-finale { position: relative; height: 140px; display: flex; align-items: center; justify-content: center; }
+.lg-line { display: flex; gap: 18px; transition: opacity 500ms ease, transform 500ms ease; }
+.lg-hung { position: relative; display: flex; flex-direction: column; align-items: center; }
+.lg-hung svg { display: block; image-rendering: pixelated; }
+.lg-hung-gift { margin-bottom: -10px; }
+.lg-big { position: absolute; opacity: 0; transform: scale(0.5); transition: opacity 500ms ease, transform 500ms ease; }
+.lg-big svg { image-rendering: pixelated; }
+.lg-finale.merge .lg-line { opacity: 0; transform: scale(0.4); }
+.lg-finale.merge .lg-big { opacity: 1; transform: none; }

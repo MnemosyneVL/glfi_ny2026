@@ -1,0 +1,21 @@
+/* Day 22: slide puzzle */
+.sl { padding: 10px 16px 20px; display: flex; flex-direction: column; align-items: center; gap: 10px; }
+.sl > * { flex-shrink: 0; }
+.sl-top { display: flex; align-items: center; gap: 14px; width: 100%; max-width: 343px; }
+.sl-guide svg { display: block; image-rendering: pixelated; border-radius: 6px; }
+.sl-count { font-family: var(--head); font-size: 12px; color: var(--mist); margin: 0 0 6px; }
+.sl-board { position: relative; background: #0B1026; border-radius: 10px; box-shadow: 0 0 0 2px rgba(242, 193, 78, 0.35); overflow: hidden; }
+.sl-tile { position: absolute; left: 0; top: 0; padding: 0; border: 0; background: none; cursor: pointer; transition: transform 110ms ease-out; touch-action: manipulation; }
+.sl-tile svg, .sl-ninth svg { display: block; image-rendering: pixelated; }
+.sl-tile::after { content: ''; position: absolute; inset: 0; box-shadow: inset 0 0 0 1px rgba(11, 16, 38, 0.6); pointer-events: none; }
+.sl-num { display: none; position: absolute; top: 4px; left: 5px; font-family: var(--head); font-size: 11px; color: var(--snow); text-shadow: 0 0 3px #000, 0 0 3px #000; }
+.sl.easy .sl-num { display: block; }
+.sl-tile.pulse { animation: slpulse 0.8s ease-in-out 3; z-index: 2; }
+@keyframes slpulse { 50% { box-shadow: 0 0 0 4px var(--gold), 0 0 18px var(--gold); } }
+.sl-ninth { position: absolute; opacity: 0; transition: opacity 500ms ease; }
+.sl-ninth.in { opacity: 1; }
+.sl-glow { position: absolute; width: 60px; height: 60px; border-radius: 50%; pointer-events: none; opacity: 0;
+  background: radial-gradient(circle, rgba(255, 90, 90, 0.85), rgba(255, 90, 90, 0) 65%); }
+.sl-glow.on { animation: noseglow 1.2s ease-in-out 2; }
+@keyframes noseglow { 50% { opacity: 1; } }
+@media (prefers-reduced-motion: reduce) { .sl-tile { transition: none; } .sl-glow.on { animation: none; opacity: 0.8; } }

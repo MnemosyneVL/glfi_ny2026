@@ -98,16 +98,35 @@ export const createStory: GameFactory = (ctx) => {
 
   function finalCard() {
     if (done) return;
-    done = true;
     dark.classList.remove('on');
     root.classList.remove('dimmed');
     body.innerHTML = '';
     body.append(h('div.card.st-final', {},
       h('p.st-final-score', {}, `Kitchen chaos: ${chaos} of ${cfg.maxChaos}`),
       h('p.st-final-rating', {}, ratingFor(cfg, chaos)),
+      h('div.stack', {},
+        h('button.btn.primary', { type: 'button', onclick: () => complete() }, 'Serve it up!'),
+        h('button.btn', { type: 'button', onclick: () => restart() }, 'Cook it again'),
+      ),
     ));
     ctx.sfx.play('good');
-    t.later(() => ctx.complete(), ctx.reducedMotion ? 400 : 1600);
+  }
+
+  function complete() {
+    if (done) return;
+    done = true;
+    ctx.complete();
+  }
+
+  /** "Cook it again": back to S1 with the chaos meter reset, to see the other disasters. */
+  function restart() {
+    ctx.sfx.play('tap');
+    chaos = 0;
+    firstOutcome = '';
+    paintMeter();
+    candleEl?.remove();
+    candleEl = null;
+    show(cfg.start);
   }
 
   show(cfg.start);
@@ -117,6 +136,7 @@ export const createStory: GameFactory = (ctx) => {
       if (!candleEl) showCandle();
       candleEl?.classList.add('lit', 'grown');
       finalCard();
+      complete();
     },
     destroy() {
       t.clear();

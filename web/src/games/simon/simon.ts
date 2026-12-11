@@ -151,7 +151,10 @@ export const createSimon: GameFactory = (ctx) => {
   }
 
   function addStaffNote(voice: number) {
+    // spread evenly across the staff: slot k of the 9 the song can reach
+    const k = staffNotes.children.length;
     const n = h('span.sm-note', {}, '♪');
+    n.style.left = `${((k + 0.5) / cfg.bonusAt) * 100}%`;
     n.style.bottom = `${4 + voice * 7}px`;
     n.style.color = VOICES[voice].scarf;
     staffNotes.append(n);

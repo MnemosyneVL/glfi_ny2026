@@ -1,0 +1,26 @@
+/* Day 24: this is us */
+.tl { padding: 12px 16px 20px; display: flex; flex-direction: column; gap: 12px; }
+.tl > * { flex-shrink: 0; }
+.tl-line { position: relative; display: flex; flex-direction: column; gap: 6px; padding-left: 18px; transition: opacity 800ms ease, transform 800ms ease; }
+.tl-line::before { content: ''; position: absolute; left: 6px; top: 4px; bottom: 4px; width: 2px; background: var(--mist); opacity: 0.5; }
+.tl-slot { position: relative; min-height: 28px; border-radius: 10px; border: 2px dashed rgba(154, 163, 199, 0.35); padding: 4px 10px; display: flex; flex-direction: column; }
+.tl-slot::before { content: ''; position: absolute; left: -16px; top: 10px; width: 10px; height: 10px; border-radius: 50%; background: var(--panel-2); }
+.tl-slot.filled { border: 0; background: var(--panel); animation: pop 250ms ease-out; }
+.tl-slot.filled::before { background: var(--berry); }
+.tl-slot-when { font-family: var(--head); font-size: 11px; color: var(--gold); line-height: 1.6; }
+.tl-slot-title { font-weight: 800; }
+.tl-slot-note { color: var(--mist); font-size: 15px; font-style: italic; }
+.tl.folding .tl-line { opacity: 0; transform: scale(0.3) rotate(20deg); border-radius: 50%; }
+.tl-heart { display: none; justify-content: center; }
+.tl-heart svg { image-rendering: pixelated; filter: grayscale(1) brightness(0.6); transition: filter 900ms ease; }
+.tl.folding .tl-heart { display: flex; }
+.tl-heart.on svg { filter: drop-shadow(0 0 18px rgba(255, 107, 107, 0.7)); }
+.tl-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+.tl-card { min-height: 72px; border: 0; border-radius: 14px; background: var(--panel-2); color: var(--snow); font: inherit; padding: 8px 10px;
+  display: flex; flex-direction: column; justify-content: center; gap: 4px; cursor: pointer; touch-action: manipulation; box-shadow: 0 4px 0 #111735; text-align: left; }
+.tl-card.gone { visibility: hidden; }
+.tl-title { font-weight: 800; line-height: 1.2; }
+.tl-when { display: none; font-family: var(--head); font-size: 10px; color: var(--gold); line-height: 1.5; }
+.tl.easy .tl-when { display: block; }
+.tl-note { font-size: 18px; display: flex; flex-direction: column; gap: 6px; }
+.tl-note p { margin: 0; }
