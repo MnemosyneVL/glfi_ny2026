@@ -1,0 +1,24 @@
+{
+  "name": "glfi-advent",
+  "private": true,
+  "version": "1.0.0",
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "build": "tsc --noEmit && vite build",
+    "preview": "vite preview",
+    "typecheck": "tsc --noEmit",
+    "check": "tsx scripts/check-content.ts",
+    "test": "vitest run",
+    "icons": "tsx scripts/make-icons.ts"
+  },
+  "devDependencies": {
+    "@fontsource/nunito": "^5.3.1",
+    "@fontsource/press-start-2p": "^5.3.1",
+    "@types/node": "^22.20.8",
+    "tsx": "^4.23.15",
+    "typescript": "^7.0.2",
+    "vite": "^8.4.2",
+    "vitest": "^5.1.2"
+  }
+}

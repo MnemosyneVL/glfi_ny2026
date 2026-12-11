@@ -1,0 +1,374 @@
+import { entries, entryRoute } from '../content/entries';
+import { config } from '../content/config';
+import { motifSvg } from '../art/motifs';
+import { sfx } from '../audio/sfx';
+import { registry } from '../games/registry';
+import type { GameInstance } from '../games/types';
+import { available, baseFor, entryScore, hintCostFor, rawScore } from '../state/scoring';
+import { applyCode, classifyCode, type CodeOutcome } from '../state/codes';
+import { isBefore, shortDate, today } from '../state/clock';
+import { gmSession } from '../state/session';
+import type { Session } from '../state/store';
+import { fillVars, h, line, lines, reducedMotion } from './dom';
+import { go, muteButton, totalOf } from './app';
+import { closeAllSheets, confetti, confirmSheet, openSheet, pipSays, saveCodeBox } from './widgets';
+
+// The entry screen: intro -> play -> reveal -> code -> result (engine spec 5.3).
+
+let celebrate: string | null = null; // entry id whose result should play the fanfare once
+
+const HINT_NAMES = ['Nudge', 'Strong hint', 'Just tell me'];
+
+export function renderEntry(
+  root: HTMLElement,
+  index: number,
+  session: Session,
+  opts: { sandbox: boolean; back: string },
+): () => void {
+  const e = entries[index];
+  const st = () => session.state;
+  const es = () => st().entries[e.id];
+  const base = baseFor(e);
+  const isPlainChapter = e.kind === 'chapter' && !e.code; // A1–A4
+  let game: GameInstance | null = null;
+  let stage: 'intro' | 'play' | 'reveal' | 'result' = 'intro';
+  let alive = true;
+
+  const solved = () => index < st().progress;
+  // Which entry the code sheet checks against: normally the true current entry;
+  // with GM "unlock all", an unsolved entry opened out of order counts as current.
+  const codeCur = () => (!opts.sandbox && gmSession.unlockAll && index >= st().progress ? index : st().progress);
+
+  // ---------- top bar ----------
+  const worth = h('div.worth-chip');
+  const paintWorth = () => {
+    if (solved()) worth.textContent = `Earned ${entryScore(base, es(), true)}`;
+    else worth.innerHTML = `Worth <b>${available(base, es())}</b> right now`;
+  };
+  const label = e.kind === 'day' ? `Day ${e.number}` : `Chapter ${e.number}`;
+  const bar = h('header.topbar.entry-bar', {},
+    h('div.bar-row', {},
+      h('button.icon-btn', { 'aria-label': 'Back to the calendar', title: 'Home', onclick: () => go(opts.back) }, '⌂'),
+      h('div.bar-title', {}, h('span.bar-kicker', {}, label), h('span.bar-name', {}, e.title)),
+      muteButton(),
+    ),
+    h('div.bar-row', {},
+      worth,
+      h('button.btn.small.hint-btn', { onclick: () => openHints() }, '💡 Hint'),
+      h('button.btn.small.code-btn', { onclick: () => openCodeSheet() }, '🔑 I have a code'),
+    ),
+  );
+  paintWorth();
+
+  const stageEl = h('main.stage');
+  root.classList.add('entry-screen');
+  root.append(bar);
+  if (opts.sandbox) {
+    root.append(h('div.banner.sandbox', {},
+      h('span', {}, line('sandbox')),
+      h('button.btn.tiny', { onclick: () => finishNow() }, 'Finish puzzle now'),
+    ));
+  }
+  root.append(stageEl);
+
+  // ---------- stages ----------
+  function clearStage() {
+    stageEl.innerHTML = '';
+    stageEl.className = 'stage';
+  }
+
+  function showIntro() {
+    stage = 'intro';
+    clearStage();
+    stageEl.classList.add('scroll');
+    const letsGo = h('button.btn.primary.big', { onclick: () => { sfx.play('good'); showPlay(); } }, "Let's go");
+    letsGo.style.visibility = 'hidden';
+    stageEl.append(
+      h('div.intro', {},
+        h('p.eyebrow', {}, label),
+        h('h2.entry-title', {}, e.title),
+        pipSays(e.hostIntro.map((t) => fillVars(t)), {
+          size: 104,
+          onLast: () => { letsGo.style.visibility = 'visible'; },
+        }),
+        h('p.tap-hint.muted', {}, e.hostIntro.length > 1 ? 'Tap Pip to keep listening.' : ''),
+        letsGo,
+      ),
+    );
+  }
+
+  function showPlay() {
+    stage = 'play';
+    clearStage();
+    stageEl.classList.add('playing');
+    const host = h('div.game-host');
+    stageEl.append(host);
+    const factory = registry[e.gameType] ?? registry.placeholder;
+    const easy = es().hints >= 2 && !!e.hints[1].easyMode;
+    game = factory({
+      root: host,
+      config: e.gameConfig,
+      easyMode: easy,
+      sfx,
+      reducedMotion: reducedMotion(),
+      complete: (result) => onComplete(result),
+    });
+  }
+
+  function onComplete(result?: { bonus?: boolean }) {
+    if (!alive || stage !== 'play') return;
+    if (result?.bonus && e.bonus) {
+      es().bonus = true;
+      session.commit();
+    }
+    if (isPlainChapter) {
+      // A1–A4: finishing the game solves the entry.
+      if (!solved()) {
+        st().progress = Math.max(st().progress, index + 1);
+        session.commit();
+      }
+      celebrate = e.id;
+      showResult();
+      return;
+    }
+    showReveal();
+  }
+
+  function showReveal() {
+    stage = 'reveal';
+    stageEl.classList.remove('playing');
+    stageEl.classList.add('scroll', 'revealed');
+    const panel = h('section.reveal', {},
+      h('div.motif-big', { html: motifSvg(e.motif?.id ?? '', 112) }),
+      ...e.revealText.map((t) => h('p.reveal-text', {}, fillVars(t))),
+      pipSays([line('revealAsk')], { pose: 'cheering', compact: true }),
+      codeForm(),
+    );
+    stageEl.append(panel);
+    // Scroll the stage (not the page) so the reveal shows with the picture still peeking above it.
+    requestAnimationFrame(() =>
+      stageEl.scrollTo({ top: Math.max(0, panel.offsetTop - stageEl.clientHeight * 0.4), behavior: reducedMotion() ? 'auto' : 'smooth' }),
+    );
+  }
+
+  function showResult() {
+    stage = 'result';
+    game?.destroy();
+    game = null;
+    closeAllSheets();
+    clearStage();
+    stageEl.classList.add('scroll');
+    paintWorth();
+    const fresh = celebrate === e.id;
+    celebrate = null;
+    const s = es();
+    const raw = rawScore(base, s);
+    const rows: [string, string, string?][] = [['Base', `${base}`]];
+    if (s.hints) rows.push([`Hints (${s.hints})`, `−${hintCostFor(s.hints)}`, 'pen']);
+    if (s.wrong) rows.push([`Wrong boxes (${s.wrong})`, `−${s.wrong * config.wrongBoxCost}`, 'pen']);
+    if (raw < config.solvedFloor) rows.push(['Solved minimum', `${config.solvedFloor}`]);
+    if (s.bonus) rows.push(['Bonus star', `+${config.bonusPoints}`, 'good']);
+    const pts = entryScore(base, s, true);
+    const table = h('table.breakdown', {},
+      ...rows.map(([k, v, cls]) => h('tr', {}, h('td', {}, k), h('td' + (cls ? '.' + cls : ''), {}, v))),
+      h('tr.sum', {}, h('td', {}, 'Points'), h('td', {}, `${pts}`)),
+    );
+    const done = st().progress >= entries.length;
+    const body = h('section.result', {},
+      fresh ? pipSays([isPlainChapter ? 'Two candy tokens recovered! Professor Frostbyte is FUMING.' : line('codeRight')], { pose: 'cheering', compact: true }) : null,
+      isPlainChapter
+        ? h('div.tokens.big' + (fresh ? '.collect' : ''), {}, h('span.token.got'), h('span.token.got'))
+        : h('div.motif-big', { html: motifSvg(e.motif?.id ?? '', 96) }),
+      h('h2.entry-title', {}, fresh ? 'Solved!' : `${label}: solved`),
+      table,
+      h('p.total-line', {}, 'Total score: ', h('b', {}, `${totalOf(st())}`)),
+      h('h3', {}, opts.sandbox ? 'Save code (sandbox)' : 'Your save code'),
+      saveCodeBox(st()),
+      h('div.stack', {},
+        done && !opts.sandbox ? h('button.btn.primary.big', { onclick: () => go('#/results') }, 'See your results') : null,
+        h('button.btn' + (done && !opts.sandbox ? '' : '.primary'), { onclick: () => go(opts.back) },
+          opts.sandbox ? 'Back to GM' : 'Back to the calendar'),
+      ),
+    );
+    stageEl.append(body);
+    if (fresh) {
+      sfx.play('solve');
+      confetti();
+    }
+  }
+
+  function finishNow() {
+    if (stage === 'intro') showPlay();
+    if (stage !== 'play' || !game) return;
+    if (game.finishNow) game.finishNow();
+    else onComplete();
+  }
+
+  // ---------- hints ----------
+  function openHints() {
+    sfx.play('tap');
+    const sheet = openSheet('Hints');
+    const paint = () => {
+      sheet.body.innerHTML = '';
+      const taken = es().hints as number;
+      const list = h('ol.hint-list');
+      e.hints.forEach((hint, i) => {
+        if (i < taken) list.append(h('li.hint.taken', {}, h('span.hint-name', {}, HINT_NAMES[i]), h('p', {}, fillVars(hint.text))));
+      });
+      if (taken) sheet.body.append(list);
+      if (solved()) {
+        sheet.body.append(h('p.muted', {}, taken ? 'Already solved: no more hints needed.' : 'Solved without a single hint. Show-off.'));
+        return;
+      }
+      if (taken < 3) {
+        const step = taken as 0 | 1 | 2;
+        const price = config.hintCost[step];
+        sheet.body.append(
+          h('div.hint-next', {},
+            h('p', {}, h('b', {}, HINT_NAMES[step]), ` costs ${price} points.`),
+            h('button.btn.primary', {
+              onclick: () => {
+                es().hints = (step + 1) as 1 | 2 | 3;
+                session.commit();
+                sfx.play('hint');
+                if (e.hints[step].easyMode) game?.setEasyMode?.(true);
+                paintWorth();
+                paint();
+              },
+            }, `Show me (−${price})`),
+          ),
+        );
+      } else {
+        sheet.body.append(h('p.muted', {}, "That's every hint I have!"));
+      }
+      sheet.body.append(pipSays([line('hintUpsell')], { pose: 'thinking', compact: true }));
+    };
+    paint();
+  }
+
+  // ---------- codes ----------
+  function codeForm(onSolved?: () => void): HTMLElement {
+    const input = h('input.text-input.code-input', {
+      type: 'text', autocomplete: 'off', autocapitalize: 'characters', spellcheck: 'false',
+      maxlength: 20, placeholder: 'CODE', 'aria-label': 'Box code', enterkeyhint: 'go',
+    });
+    const reply = h('div.code-reply');
+    const form = h('form.code-form', {
+      onsubmit: (ev: Event) => {
+        ev.preventDefault();
+        const value = input.value;
+        if (!value.trim()) return;
+        const cur = codeCur();
+        const s = st();
+        const curId = entries[cur]?.id;
+        const outcome = classifyCode(entries, value, cur, s.progress, curId ? s.local.wrongSeen[curId] : []);
+        const wrongBefore = curId ? s.entries[curId].wrong : 0;
+        if (curId) {
+          s.progress = applyCode(
+            { progress: s.progress, entry: s.entries[curId], wrongSeen: s.local.wrongSeen[curId] },
+            outcome, cur, value,
+          );
+        }
+        session.commit();
+        paintWorth();
+        if (outcome.kind === 'solved') {
+          onSolved?.();
+          celebrate = curId!;
+          if (cur === index) showResult();
+          else go(entryRoute(entries[cur]));
+          return;
+        }
+        input.value = '';
+        reply.innerHTML = '';
+        reply.append(codeReply(outcome, wrongBefore, cur));
+      },
+    },
+      h('div.code-row', {}, input, h('button.btn.primary', { type: 'submit' }, 'Check')),
+      reply,
+    );
+    return form;
+  }
+
+  function codeReply(o: CodeOutcome, wrongBefore: number, cur: number): HTMLElement {
+    const motifOf = (i: number) => (entries[i].motif?.name ?? 'other').toLowerCase();
+    switch (o.kind) {
+      case 'wrongBox': {
+        sfx.play('bad');
+        const capped = wrongBefore >= config.wrongBoxCap;
+        const ce = entries[cur];
+        return h('div', {},
+          pipSays(lines('codeWrongBox', { motif: motifOf(o.entryIndex) }), { pose: 'shocked', compact: true }),
+          h('p.penalty', {}, capped ? 'No extra penalty: the wrong-box limit is reached.' : `−${config.wrongBoxCost} points. Worth ${available(baseFor(ce), st().entries[ce.id])} now.`),
+        );
+      }
+      case 'wrongAgain':
+        sfx.play('tap');
+        return pipSays([line('codeWrongAgain', { motif: motifOf(o.entryIndex) })], { pose: 'thinking', compact: true });
+      case 'already':
+        sfx.play('tap');
+        return pipSays([line('codeAlready')], { pose: 'happy', compact: true });
+      case 'vaultEarly':
+        sfx.play('bad');
+        return pipSays([line('codeVaultEarly')], { pose: 'shocked', compact: true });
+      default:
+        sfx.play('bad');
+        return pipSays([line('codeTypo')], { pose: 'thinking', compact: true });
+    }
+  }
+
+  function openCodeSheet() {
+    sfx.play('tap');
+    const sheet = openSheet('I have a code');
+    sheet.body.append(
+      h('p.muted', {}, 'Type the code from the slip inside the box.'),
+      codeForm(() => sheet.close()),
+    );
+    (sheet.body.querySelector('input') as HTMLInputElement | null)?.focus();
+  }
+
+  // ---------- start ----------
+  async function start() {
+    if (solved()) {
+      showResult();
+      return;
+    }
+    const t = today();
+    if (isBefore(t, e.date) && !st().local.earlyOk.includes(e.id)) {
+      if (config.strictDates) {
+        clearStage();
+        stageEl.classList.add('scroll');
+        stageEl.append(h('div.intro', {},
+          pipSays([`This one opens on ${shortDate(e.date)}. Patience, detective!`], { pose: 'thinking' }),
+          h('button.btn.primary', { onclick: () => go(opts.back) }, 'Back to the calendar'),
+        ));
+        return;
+      }
+      showIntro();
+      const ok = await confirmSheet({
+        title: shortDate(e.date),
+        lines: [line('earlyDate', { date: shortDate(e.date) })],
+        yes: 'Play early',
+        no: "I'll wait",
+      });
+      if (!alive) return;
+      if (!ok) {
+        go(opts.back);
+        return;
+      }
+      st().local.earlyOk.push(e.id);
+      session.commit();
+      return;
+    }
+    showIntro();
+  }
+  void start();
+
+  return () => {
+    alive = false;
+    game?.destroy();
+    game = null;
+    closeAllSheets();
+    root.classList.remove('entry-screen');
+  };
+}
+
