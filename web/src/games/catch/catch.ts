@@ -86,7 +86,7 @@ export const createCatch: GameFactory = (ctx) => {
   let endT = 0; // seconds since the round ended (for the swirl)
 
   const target = () => targetFor(easy, cfg);
-  const zone = () => (easy ? 60 : 40);
+  const zone = () => (easy ? 60 : 50);
 
   function paintHud() {
     countEl.textContent = `${count} / ${target()}`;

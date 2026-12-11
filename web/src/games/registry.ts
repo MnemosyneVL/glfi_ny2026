@@ -10,6 +10,10 @@ import { createDetective } from './detective/detective';
 import { createQuiz } from './quiz/quiz';
 import { createCatch } from './catch/catch';
 import { createMemory } from './memory/memory';
+import { createStory } from './story/story';
+import { createCipher } from './cipher/cipher';
+import { createSpot } from './spot/spot';
+import { createSimon } from './simon/simon';
 
 export const registry: Record<string, GameFactory> = {
   placeholder: createPlaceholder,
@@ -23,4 +27,8 @@ export const registry: Record<string, GameFactory> = {
   quiz: createQuiz,
   catch: createCatch,
   memory: createMemory,
+  story: createStory,
+  cipher: createCipher,
+  spot: createSpot,
+  simon: createSimon,
 };

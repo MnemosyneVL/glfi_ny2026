@@ -78,6 +78,14 @@ const effects: Record<SfxName, () => void> = {
 };
 
 export const sfx: Sfx = {
+  note(freq: number, ms: number) {
+    if (muted || !ctx) return;
+    if (ctx.state === 'suspended') void ctx.resume();
+    tone(freq, 0, ms / 1000, 'triangle', 0.14);
+  },
+  muted() {
+    return muted;
+  },
   play(name: SfxName) {
     if (muted || !ctx) return;
     if (ctx.state === 'suspended') void ctx.resume();

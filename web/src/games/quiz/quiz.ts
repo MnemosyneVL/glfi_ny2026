@@ -114,7 +114,8 @@ export const createQuiz: GameFactory = (ctx) => {
       reply.innerHTML = '';
       bell.classList.remove('hidden');
       bell.classList.add('ring');
-      [0, 220, 440].forEach((ms) => t.later(() => ctx.sfx.play('tick'), ms));
+      // three rising notes
+      [[784, 0], [988, 220], [1319, 440]].forEach(([f, ms]) => t.later(() => ctx.sfx.note(f, 260), ms));
       t.later(() => ctx.complete(), ctx.reducedMotion ? 500 : 1500);
     }, ctx.reducedMotion ? 200 : 900);
   }

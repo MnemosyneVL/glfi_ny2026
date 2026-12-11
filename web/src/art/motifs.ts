@@ -119,10 +119,11 @@ export const motifSprites: Record<string, Sprite> = {
     ],
   },
   tree: {
-    palette: { G: '#3FA65A', Y: gold, T: '#8A5A3B' },
+    // a small red bow on the tip, no star (the star is another box's motif)
+    palette: { G: '#3FA65A', Y: gold, T: '#8A5A3B', R: '#E5484D' },
     rows: [
-      '.......Y........',
-      '......YYY.......',
+      '.....RR.RR......',
+      '......RRR.......',
       '.......G........',
       '......GGG.......',
       '.....GGGGG......',

@@ -1,0 +1,27 @@
+/* Day 19: Pip's Choir */
+.sm { padding: 10px 16px 20px; display: flex; flex-direction: column; gap: 10px; align-items: stretch; }
+.sm > * { flex-shrink: 0; }
+.sm-staff { position: relative; height: 44px; margin: 0 8px; display: flex; flex-direction: column; justify-content: space-between; padding: 4px 0; }
+.sm-line { display: block; height: 1px; background: var(--mist); opacity: 0.6; }
+.sm-notes { position: absolute; inset: 0 0 0 10px; display: flex; gap: 10px; transition: transform 600ms ease, opacity 600ms ease; }
+.sm-note { position: relative; font-size: 20px; line-height: 1; font-weight: 800; align-self: flex-end; animation: pop 250ms ease-out; }
+.sm-staff.merge .sm-notes { transform: scaleX(0.05); opacity: 0; }
+.sm-bignote { display: none; justify-content: center; }
+.sm-bignote.on { display: flex; animation: pop 400ms ease-out; }
+.sm-bignote svg { image-rendering: pixelated; }
+.sm-choir { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; margin-top: 18px; }
+.sm-penguin { position: relative; min-width: 76px; min-height: 96px; border: 0; border-radius: 16px; background: var(--panel); cursor: pointer;
+  display: flex; align-items: flex-end; justify-content: center; padding: 8px 0; touch-action: manipulation; box-shadow: 0 0 0 2px transparent; transition: box-shadow 120ms ease; }
+.sm-art svg { display: block; image-rendering: pixelated; }
+.sm-penguin.singing { box-shadow: 0 0 0 4px var(--scarf), 0 0 16px var(--scarf); }
+.sm-penguin.singing .sm-art { animation: smbob 300ms ease-out; }
+@keyframes smbob { 50% { transform: translateY(-8px); } }
+.sm-floater { position: absolute; top: 0; left: 50%; color: var(--scarf); font-size: 22px; font-weight: 800; opacity: 0; pointer-events: none; }
+.sm-penguin.singing .sm-floater { animation: floatup 600ms ease-out; }
+@keyframes floatup { from { opacity: 1; transform: translate(-50%, 0); } to { opacity: 0; transform: translate(-50%, -34px); } }
+.sm-penguin.wave .sm-art { animation: smwave 600ms ease-in-out infinite; }
+@keyframes smwave { 25% { transform: rotate(-8deg); } 75% { transform: rotate(8deg); } }
+.sm.bowing .sm-art { transform: translateY(6px) rotate(10deg); transition: transform 400ms ease; }
+.sm-status { font-family: var(--head); font-size: 14px; color: var(--gold); text-align: center; min-height: 1.6em; margin: 4px 0 0; line-height: 1.6; }
+.sm-muted { text-align: center; color: var(--candle); font-weight: 700; margin: 0; }
+@media (prefers-reduced-motion: reduce) { .sm-penguin.singing .sm-art, .sm-penguin.wave .sm-art, .sm-penguin.singing .sm-floater { animation: none; } }

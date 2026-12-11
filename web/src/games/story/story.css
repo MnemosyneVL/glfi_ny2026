@@ -1,0 +1,24 @@
+/* Day 16: story */
+.st { position: relative; padding: 12px 16px 20px; display: flex; flex-direction: column; gap: 14px; transition: background 800ms ease; }
+.st > * { flex-shrink: 0; }
+.st-meter { display: flex; flex-direction: column; gap: 4px; align-items: center; }
+.st-meter-label { font-family: var(--head); font-size: 12px; color: var(--mist); }
+.st-flames { display: flex; gap: 2px; }
+.st-flame svg { display: block; image-rendering: pixelated; filter: grayscale(1) brightness(0.45); transition: filter 300ms ease; }
+.st-flame.lit svg { filter: none; }
+.st-body { display: flex; flex-direction: column; gap: 12px; position: relative; z-index: 2; }
+.st-tap { text-align: center; font-size: 14px; min-height: 1em; margin: 0; }
+.st-actions .btn { text-align: left; justify-content: flex-start; }
+.st-dark { position: fixed; inset: 0; background: #000; opacity: 0; pointer-events: none; transition: opacity 1.6s ease; z-index: 1; }
+.st-dark.on { opacity: 0.88; }
+.st.dimmed .st-meter { opacity: 0.2; }
+.st-candle { position: relative; z-index: 2; height: 130px; display: flex; align-items: flex-end; justify-content: center; }
+.st-candle svg { display: block; image-rendering: pixelated; }
+.st-candle-flame, .st-candle-full { position: absolute; bottom: 0; opacity: 0; transition: opacity 1s ease, transform 1s ease; }
+.st-candle-flame { bottom: 60px; transform: scale(0.4); }
+.st-candle.lit .st-candle-flame { opacity: 1; transform: scale(1); filter: drop-shadow(0 0 12px rgba(255, 159, 69, 0.8)); }
+.st-candle.grown .st-candle-flame { opacity: 0; }
+.st-candle.grown .st-candle-full { opacity: 1; filter: drop-shadow(0 0 18px rgba(242, 193, 78, 0.55)); }
+.st-final { text-align: center; }
+.st-final-score { font-family: var(--head); font-size: 14px; color: var(--gold); line-height: 1.7; }
+.st-final-rating { font-size: 19px; font-weight: 800; }

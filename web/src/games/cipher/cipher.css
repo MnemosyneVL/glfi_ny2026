@@ -1,0 +1,26 @@
+/* Day 17: cipher wheel */
+.cw { padding: 10px 16px 20px; display: flex; flex-direction: column; gap: 10px; align-items: stretch; }
+.cw > * { flex-shrink: 0; }
+.cw-wheel { position: relative; align-self: center; width: 260px; height: 260px; }
+.cw-wheel svg { display: block; }
+.cw-l { font-family: var(--head); font-size: 11px; fill: var(--snow); text-anchor: middle; dominant-baseline: central; }
+.cw-l.inner { fill: var(--gold); }
+.cw-inner { transform-origin: 130px 130px; transition: transform 120ms ease-out; }
+.cw-setting { position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; font-family: var(--head); font-size: 12px; color: var(--snow); pointer-events: none; }
+.cw-controls { display: flex; justify-content: center; gap: 16px; }
+.cw-btn { width: 88px; min-width: 64px; font-size: 22px; user-select: none; -webkit-user-select: none; touch-action: manipulation; }
+.cw-card { padding: 10px 14px; display: flex; flex-direction: column; gap: 4px; }
+.cw-label { font-family: var(--head); font-size: 12px; color: var(--mist); margin: 0; display: flex; justify-content: space-between; }
+.cw-tick { color: var(--mint); visibility: hidden; }
+.cw-card.solved .cw-tick { visibility: visible; }
+.cw-coded { font-family: var(--head); font-size: 13px; letter-spacing: 1px; color: var(--mist); margin: 0; line-height: 1.6; word-break: break-word; }
+.cw-plain { font-family: var(--head); font-size: 14px; letter-spacing: 1px; color: var(--snow); margin: 0; line-height: 1.6; word-break: break-word; }
+.cw-card.solved .cw-plain { color: var(--mint); }
+.cw-crib { font-size: 15px; color: var(--gold); margin: 0; }
+.cw-lock { display: none; color: var(--mist); font-size: 15px; margin: 0; }
+.cw-card.locked .cw-plain, .cw-card.locked .cw-coded { display: none; }
+.cw-card.locked .cw-lock { display: block; }
+.cw-snowman { align-self: center; height: 0; overflow: visible; opacity: 0; transform: translateY(20px); transition: all 400ms ease-out; }
+.cw-snowman.up { height: auto; opacity: 1; transform: none; }
+.cw-snowman svg { display: block; image-rendering: pixelated; }
+@media (prefers-reduced-motion: reduce) { .cw-inner { transition: none; } }

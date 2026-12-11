@@ -40,6 +40,10 @@ export type SfxName =
 
 export interface Sfx {
   play(name: SfxName): void;
+  /** A pitched note (triangle wave); silent when muted. */
+  note(freq: number, ms: number): void;
+  /** True when the player has muted sound (games may show a visual cue instead). */
+  muted(): boolean;
 }
 
 export interface GameContext {

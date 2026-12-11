@@ -8,6 +8,7 @@ import { registry } from '../src/games/registry';
 import { stopSprites } from '../src/art/stops';
 import { hiddenWord, normaliseAnswer } from '../src/games/adventure/logic';
 import { quiz13 } from '../src/content/personal';
+import { NUMBER_WORDS } from '../src/games/cipher/logic';
 
 const errors: string[] = [];
 const fail = (m: string) => errors.push(m);
@@ -83,6 +84,15 @@ quiz13.forEach((q, i) => {
   if (q.options?.length !== 4 || q.options.some((o) => !o?.trim())) fail(`quiz13[${i + 1}]: needs 4 non-empty options`);
   if (!Number.isInteger(q.answer) || q.answer < 0 || q.answer > 3) fail(`quiz13[${i + 1}]: answer must be 0 to 3`);
 });
+
+// Day 17 cipher: line 1 must name line 2's setting (SEVEN for 7).
+{
+  const c = entries.find((e) => e.id === 'D17')?.gameConfig as { lines?: { text: string; shift: number }[] } | undefined;
+  if (c?.lines && c.lines.length >= 2) {
+    const word = NUMBER_WORDS[c.lines[1].shift];
+    if (!c.lines[0].text.split(/\s+/).includes(word)) fail(`D17: line 1 must contain ${word} (line 2's shift is ${c.lines[1].shift})`);
+  }
+}
 
 for (let i = 1; i < entries.length; i++) {
   if (entries[i].date < entries[i - 1].date) fail(`dates out of sequence at ${entries[i].id}`);

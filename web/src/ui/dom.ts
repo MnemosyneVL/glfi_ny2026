@@ -27,7 +27,13 @@ export function h(tag: string, attrs: Attrs = {}, ...children: Child[]): HTMLEle
 }
 
 export function fillVars(text: string, vars: Record<string, string> = {}): string {
-  return text.replace(/\{(\w+)\}/g, (all, k) => vars[k] ?? (k === 'name' ? personal.herName : k === 'me' ? personal.myName : all));
+  return text.replace(/\{(\w+)\}/g, (all, k, offset: number) => {
+    const v = vars[k] ?? (k === 'name' ? personal.herName : k === 'me' ? personal.myName : all);
+    // capitalise a substituted name that starts a sentence ("your favourite person" -> "Your favourite person")
+    const before = text.slice(0, offset);
+    const startsSentence = /^["'“‘(]?$/.test(before) || /[.!?…]["'”’)]?\s+["'“‘]?$/.test(before);
+    return v !== all && startsSentence ? v.charAt(0).toUpperCase() + v.slice(1) : v;
+  });
 }
 
 /** One of Pip's lines for `key`, picked at random, with {placeholders} filled in. */
