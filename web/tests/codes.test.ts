@@ -62,3 +62,15 @@ describe('code entry outcomes (engine spec 3.4)', () => {
     expect(classifyCode(entries, 'ICICLE', 20, 20, [])).toEqual({ kind: 'already', entryIndex: idx('D24') });
   });
 });
+
+describe('rescue code (engine spec 12.3)', () => {
+  it('is checked before box codes, on any unsolved entry, in any letter case', () => {
+    expect(classifyCode(entries, 'mayday', D11, D11, [], 'MAYDAY')).toEqual({ kind: 'rescue' });
+    expect(classifyCode(entries, 'May-Day', A2, A2, [], 'MAYDAY')).toEqual({ kind: 'rescue' });
+    expect(classifyCode(entries, 'MAYDAY', D11, D11, [])).toEqual({ kind: 'typo' }); // without the rescue code configured
+  });
+  it('is not a box code and does nothing once everything is solved', () => {
+    expect(entries.some((e) => e.code === 'MAYDAY')).toBe(false);
+    expect(classifyCode(entries, 'MAYDAY', entries.length, entries.length, [], 'MAYDAY')).toEqual({ kind: 'typo' });
+  });
+});

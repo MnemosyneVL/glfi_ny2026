@@ -2,8 +2,8 @@ import type { GameFactory } from '../types';
 import type { Sprite } from '../../art/sprite';
 import { h } from '../../ui/dom';
 import { motifSprites } from '../../art/motifs';
-import { coalSprite, flakeSprite, goldenFlakeSprite, pipMugShockedSprite, pipMugSprite } from './art';
-import { applyCatch, roundResult, slowFactor, targetFor, type ItemKind } from './logic';
+import { coalSprite, flakeSprite, goldenFlakeSprite, MUG_MOUTH, pipMugShockedSprite, pipMugSprite } from './art';
+import { applyCatch, roundResult, slowFactor, sweptCatch, targetFor, type ItemKind } from './logic';
 
 // Day 14: Snowflake Catch, a 40-second canvas round (design/puzzles/days12-15.md).
 
@@ -13,6 +13,8 @@ interface Pop { x: number; y: number; text: string; age: number; color: string }
 
 const PIP = 56; // drawn size of Pip with his mug
 const ITEM = 26; // drawn size of a falling item
+// the mug's mouth, relative to Pip's centre (he holds it up on his right)
+const MOUTH_DX = ((MUG_MOUTH.from + MUG_MOUTH.to + 1) / 2) * (PIP / 16) - PIP / 2;
 
 export function spriteCanvas(s: Sprite, size: number, dpr: number, height = size): HTMLCanvasElement {
   // size = drawn width; height defaults to square
@@ -137,7 +139,8 @@ export const createCatch: GameFactory = (ctx) => {
   // ---- input ----
   const setTarget = (e: PointerEvent) => {
     const r = canvas.getBoundingClientRect();
-    targetX = Math.max(PIP / 2, Math.min(W - PIP / 2, e.clientX - r.left));
+    // the finger steers the mug's mouth, not Pip's middle
+    targetX = Math.max(PIP / 2, Math.min(W - PIP / 2, e.clientX - r.left - MOUTH_DX));
   };
   const onDown = (e: PointerEvent) => {
     e.preventDefault();
@@ -195,13 +198,14 @@ export const createCatch: GameFactory = (ctx) => {
         spawn();
         spawnIn = 0.55 * (0.5 + Math.random());
       }
-      const mugTop = H - PIP - 4 + PIP * (9 / 16);
-      const z = zone() / 2;
+      const mugTop = H - PIP - 4; // the rim is the top row of the sprite
+      const mouthX = pipX + MOUTH_DX;
       items = items.filter((it) => {
+        const prevY = it.y;
         it.y += it.vy * dt;
         it.phase += dt * 2;
         it.x += (it.vx + (rm ? 0 : Math.sin(it.phase) * 12)) * dt;
-        if (it.y >= mugTop - 6 && it.y <= mugTop + 12 && Math.abs(it.x - pipX) <= z) {
+        if (sweptCatch(prevY, it.y, it.x, mouthX, zone(), mugTop)) {
           count = applyCatch(count, it.kind);
           if (it.kind === 'coal') {
             shockFor = 0.6;

@@ -18,8 +18,8 @@ import { createLogic } from './logic/logic-game';
 import { createEmojiQuiz } from './emojiquiz/emojiquiz';
 import { createSlide } from './slide/slide';
 import { createSleigh } from './sleigh/sleigh';
-import { createTimeline } from './timeline/timeline';
 import { createDots } from './dots/dots';
+import { createUnwrap } from './unwrap/unwrap';
 
 export const registry: Record<string, GameFactory> = {
   placeholder: createPlaceholder,
@@ -41,6 +41,6 @@ export const registry: Record<string, GameFactory> = {
   'emoji-quiz': createEmojiQuiz,
   slide: createSlide,
   sleigh: createSleigh,
-  timeline: createTimeline,
   dots: createDots,
+  unwrap: createUnwrap,
 };

@@ -30,3 +30,35 @@ describe('Day 22 slide puzzle', () => {
     expect(slide(SOLVED, 0)).toBeNull(); // not in the gap's row or column
   });
 });
+
+describe('Day 22 regression: every tile in the gap\'s row or column slides', () => {
+  it('for all nine gap positions, tapping each other cell moves exactly the cells in the gap\'s row or column', () => {
+    for (let gap = 0; gap < 9; gap++) {
+      // a state with the gap at `gap`
+      const s = [0, 1, 2, 3, 4, 5, 6, 7, 8];
+      [s[gap], s[8]] = [s[8], s[gap]];
+      for (let cell = 0; cell < 9; cell++) {
+        if (cell === gap) continue;
+        const sameLine = Math.floor(cell / 3) === Math.floor(gap / 3) || cell % 3 === gap % 3;
+        const next = slide(s, cell);
+        if (!sameLine) {
+          expect(next, `gap ${gap}, cell ${cell}`).toBeNull();
+          continue;
+        }
+        expect(next, `gap ${gap}, cell ${cell}`).not.toBeNull();
+        // the tapped tile moved one step toward the gap, and the gap is now where the tile was
+        expect(next!.indexOf(8)).toBe(cell);
+        // only cells on the line between the tap and the gap changed
+        const lo = Math.min(cell, gap), hi = Math.max(cell, gap), step = Math.floor(cell / 3) === Math.floor(gap / 3) ? 1 : 3;
+        const between = new Set<number>();
+        for (let k = lo; k <= hi; k += step) between.add(k);
+        for (let k = 0; k < 9; k++) if (!between.has(k)) expect(next![k]).toBe(s[k]);
+      }
+    }
+  });
+  it('the invisible ninth tile never catches taps (the bottom-right tile bug)', async () => {
+    const { readFileSync } = await import('node:fs');
+    const css = readFileSync(new URL('../src/games/slide/slide.css', import.meta.url), 'utf8');
+    expect(css).toMatch(/\.sl-ninth \{[^}]*pointer-events: none/);
+  });
+});

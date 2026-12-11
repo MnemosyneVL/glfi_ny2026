@@ -3,11 +3,11 @@ import { readdirSync, readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { entries } from '../src/content/entries';
+import { config } from '../src/content/config';
 import { motifSprites } from '../src/art/motifs';
 import { registry } from '../src/games/registry';
 import { stopSprites } from '../src/art/stops';
 import { hiddenWord, normaliseAnswer } from '../src/games/adventure/logic';
-import { quiz13, timeline25, day25Note } from '../src/content/personal';
 import { NUMBER_WORDS } from '../src/games/cipher/logic';
 
 const errors: string[] = [];
@@ -47,6 +47,9 @@ for (const e of boxEntries) {
   else sizes[e.boxSize]++;
   if (!e.slipLine || !e.slipLine.trim()) fail(`${e.id}: missing slip line`);
 }
+// engine spec 12.3: the rescue code must never be a box code
+if (codes.has(config.rescueCode)) fail(`rescue code ${config.rescueCode} is also the code of ${codes.get(config.rescueCode)}`);
+
 for (const e of entries) {
   if (!boxEntries.includes(e) && e.code) fail(`${e.id}: only A5 and days carry a code`);
   if (!Array.isArray(e.hints) || e.hints.length < 3) fail(`${e.id}: needs three hints`);
@@ -78,13 +81,16 @@ for (const e of entries.filter((x) => x.kind === 'chapter')) {
   if (a5 && a4?.answer && normaliseAnswer(a5.word ?? '') !== normaliseAnswer(a4.answer)) fail(`A5: word ${a5.word} differs from A4's answer ${a4.answer}`);
 }
 
-// Day 13 quiz (days12-15 spec): 8 questions, 4 non-empty options, answer in range.
-if (quiz13.length !== 8) fail(`quiz13: expected 8 questions, found ${quiz13.length}`);
-quiz13.forEach((q, i) => {
-  if (!q.question?.trim()) fail(`quiz13[${i + 1}]: empty question`);
-  if (q.options?.length !== 4 || q.options.some((o) => !o?.trim())) fail(`quiz13[${i + 1}]: needs 4 non-empty options`);
-  if (!Number.isInteger(q.answer) || q.answer < 0 || q.answer > 3) fail(`quiz13[${i + 1}]: answer must be 0 to 3`);
-});
+{
+  // Day 13: 8 Christmas questions with 4 non-empty options each and the answer in range (days12-15 revision 2)
+  const qs = (entries.find((e) => e.id === 'D13')?.gameConfig as { questions?: { question: string; options: string[]; answer: number }[] } | undefined)?.questions ?? [];
+  if (qs.length !== 8) fail(`D13: expected 8 questions, found ${qs.length}`);
+  qs.forEach((q, i) => {
+    if (!q.question?.trim()) fail(`D13 question ${i + 1}: empty question`);
+    if (q.options?.length !== 4 || q.options.some((o) => !o?.trim())) fail(`D13 question ${i + 1}: needs 4 non-empty options`);
+    if (!Number.isInteger(q.answer) || q.answer < 0 || q.answer > 3) fail(`D13 question ${i + 1}: answer must be 0 to 3`);
+  });
+}
 
 // Day 17 cipher: line 1 must name line 2's setting (SEVEN for 7).
 {
@@ -94,13 +100,6 @@ quiz13.forEach((q, i) => {
     if (!c.lines[0].text.split(/\s+/).includes(word)) fail(`D17: line 1 must contain ${word} (line 2's shift is ${c.lines[1].shift})`);
   }
 }
-
-// Day 25 timeline: six moments with title, when and note; a closing note.
-if (timeline25.length !== 6) fail(`timeline25: expected 6 moments, found ${timeline25.length}`);
-timeline25.forEach((m, i) => {
-  if (!m.title?.trim() || !m.when?.trim() || !m.note?.trim()) fail(`timeline25[${i + 1}]: title, when and note must all be filled in`);
-});
-if (!day25Note.length || day25Note.every((l) => !l.trim())) fail('day25Note is empty');
 
 for (let i = 1; i < entries.length; i++) {
   if (entries[i].date < entries[i - 1].date) fail(`dates out of sequence at ${entries[i].id}`);

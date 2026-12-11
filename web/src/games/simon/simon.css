@@ -4,7 +4,7 @@
 .sm-staff { position: relative; height: 44px; margin: 0 8px; display: flex; flex-direction: column; justify-content: space-between; padding: 4px 0; }
 .sm-line { display: block; height: 1px; background: var(--mist); opacity: 0.6; }
 .sm-notes { position: absolute; inset: 0; transition: transform 600ms ease, opacity 600ms ease; }
-.sm-note { position: absolute; transform: translateX(-50%); font-size: 20px; line-height: 1; font-weight: 800; animation: pop 250ms ease-out; }
+.sm-note { position: absolute; bottom: 11px; transform: translateX(-50%); font-size: 20px; line-height: 1; font-weight: 800; color: var(--gold); animation: pop 250ms ease-out; }
 .sm-staff.merge .sm-notes { transform: scaleX(0.05); opacity: 0; }
 .sm-bignote { display: none; justify-content: center; }
 .sm-bignote.on { display: flex; animation: pop 400ms ease-out; }

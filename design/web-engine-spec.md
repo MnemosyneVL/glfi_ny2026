@@ -541,3 +541,32 @@ Version 1 codes are no longer accepted: they get the message "That code is from 
 - GM answer key and printable sheet: 20 rows, 16 slips. Results preview and inspector use 1800.
 - Validator: 20 entries, 16 boxes, sizes 5 / 7 / 3 / 1.
 - Tests: update the save-code tests for version 2 (same cases), and the scoring tests for the new maximum.
+
+---
+
+## 12. Revision 4: second phone playtest (2026-12-11)
+
+**Overrides earlier sections where they differ.**
+
+### 12.1 The page itself never scrolls
+
+Playtest: on a phone the browser's address bar is showing when a new screen opens; the first touch makes it slide away, everything shifts, and the finger ends up over a different button ("Play early" pressed, "I'll wait" chosen).
+
+- The document must never be the scroller. `html` and `body`: full height, `overflow: hidden`, `overscroll-behavior: none`. The app is a fixed-height column (`100dvh`): top bar and banners fixed in the column, and one inner region (`main`) that scrolls by itself when a screen is taller than the space. Mobile browsers only collapse their bars when the document scrolls, so the layout stays put.
+- This replaces the play-stage scroll lock from 10.8 (it is now always in force). Games that need their own scrolling keep it inside their root.
+- The manifest must have `"display": "standalone"` so that, added to the home screen, the site runs without browser bars at all.
+
+### 12.2 Two-choice sheets cannot be mis-tapped
+
+- Any sheet that offers exactly two choices (play early / wait, load / keep mine, reset confirmations, the Day 19 encore, and similar) lays the two buttons out **side by side**, equal width, at least 60 px tall, the primary on the right. A vertical shift can then never move the finger onto the other choice.
+- A sheet button acts only on a `click` whose `pointerdown` began on that same button.
+- Sheets open with their buttons disabled for the first 300 ms, so a tap that was already on its way to something underneath cannot choose for her.
+
+### 12.3 Rescue code
+
+If a puzzle turns out to be broken on her phone, she must not lose points or get stuck. `config.rescueCode = 'MAYDAY'` (the owner gives it to her if needed). Typed into the normal "I have a code" field, on any entry, at any stage:
+
+- **Entries with a box** (`A5`, all days): the puzzle counts as finished. `hints` for that entry is reset to 0, its `bonus` is set if the entry has one, and the screen goes to the reveal stage, so she sees which box to open and enters its real code as usual. Wrong-box counts are left alone (those are not the puzzle's fault).
+- **`A1`–`A4`:** the chapter is solved outright with `hints` reset to 0, and the result stage shows.
+- Pip: "MAYDAY received! Skipping this one. No points lost." / "Tell {me} what went wrong, so it can be fixed."
+- The rescue code is checked before box codes, is not a box code (the validator fails if it equals one), works in the sandbox too, and is listed in the GM answer key and at the top of the printable sheet.

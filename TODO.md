@@ -13,6 +13,7 @@ Things that are known and deliberately not urgent. Design decisions live in [DEC
 - **Day 14 (Snowflake Catch) difficulty:** nobody has won a normal-mode round yet. The build script's test bot reached 15 of 20; the mug was widened afterwards. Play it once on a phone and tell me if 20 is too many.
 - **Day 23 (Sleigh Run)** is the second real-time game and needs the same check on a phone.
 - **Personal content** for days 13 and 24, the names and the closing message: see [CONTENT_TODO.md](CONTENT_TODO.md).
+- **Day 17 (Secret Message) is too easy** (second playtest: solved in three clicks). The first line's shift was raised from 3 to 11 as a stopgap. A real fix would stop decoding live and make her work the wheel out, for example from a single known letter pair.
 
 ## Printing
 

@@ -9,5 +9,6 @@ export const config = {
   rank: { S: 0.85, A: 0.65 }, // share of the base maximum; otherwise B
   bags: { B: 1, A: 2, S: 3 },
   gmPin: '2412',
+  rescueCode: 'MAYDAY', // engine spec 12.3: skips a broken puzzle, no points lost
   strictDates: false,
 };

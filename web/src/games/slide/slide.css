@@ -12,7 +12,8 @@
 .sl.easy .sl-num { display: block; }
 .sl-tile.pulse { animation: slpulse 0.8s ease-in-out 3; z-index: 2; }
 @keyframes slpulse { 50% { box-shadow: 0 0 0 4px var(--gold), 0 0 18px var(--gold); } }
-.sl-ninth { position: absolute; opacity: 0; transition: opacity 500ms ease; }
+/* invisible until the end: it must never catch taps meant for the tile in the bottom-right cell */
+.sl-ninth { position: absolute; opacity: 0; transition: opacity 500ms ease; pointer-events: none; }
 .sl-ninth.in { opacity: 1; }
 .sl-glow { position: absolute; width: 60px; height: 60px; border-radius: 50%; pointer-events: none; opacity: 0;
   background: radial-gradient(circle, rgba(255, 90, 90, 0.85), rgba(255, 90, 90, 0) 65%); }

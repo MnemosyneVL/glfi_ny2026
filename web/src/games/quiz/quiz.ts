@@ -2,21 +2,20 @@ import type { GameFactory } from '../types';
 import { h, fillVars } from '../../ui/dom';
 import { pipSays } from '../../ui/widgets';
 import { motifSvg } from '../../art/motifs';
-import { personal, quiz13, type QuizQuestion } from '../../content/personal';
+import { personal } from '../../content/personal';
 import { timerBag, shake } from '../adventure/shared';
-import { easyKeep, litLetters, shuffledOptions } from './logic';
+import { easyKeep, litLetters, shuffledOptions, type QuizQuestion } from './logic';
 
-// Day 13: How Well Do You Know Us? (design/puzzles/days12-15.md).
+// Day 13: Pip's Christmas Quiz (design/puzzles/days12-15.md, revision 2).
 
-interface Cfg { source: string; word: string; seed: number }
+interface Cfg { questions: QuizQuestion[]; word: string; seed: number }
 
-const SOURCES: Record<string, QuizQuestion[]> = { quiz13 };
-const TEASES = ['Ooh. {me} is going to hear about that.', 'Bold guess. Wrong, but bold.', "I'll pretend I didn't see that."];
+const TEASES = ['Bold guess. Wrong, but bold.', "I'll pretend I didn't see that.", 'So close. Well. Not close. But confident!'];
 const PRAISE = ['Correct!', 'You DO pay attention!'];
 
 export const createQuiz: GameFactory = (ctx) => {
   const cfg = ctx.config as Cfg;
-  const qs = SOURCES[cfg.source] ?? [];
+  const qs = cfg.questions ?? [];
   const t = timerBag();
   const root = ctx.root;
   root.classList.add('qz');

@@ -5,6 +5,7 @@ import type { EntryState } from './store';
 // Box-code entry (engine spec 3.4), as pure functions.
 
 export type CodeOutcome =
+  | { kind: 'rescue' } // engine spec 12.3
   | { kind: 'solved' }
   | { kind: 'vaultEarly' }
   | { kind: 'wrongBox'; entryIndex: number } // first time: penalised
@@ -34,9 +35,12 @@ export function classifyCode(
   cur: number,
   progress: number,
   wrongSeen: string[],
+  rescueCode?: string,
 ): CodeOutcome {
   const code = normaliseCode(input);
   if (!code) return { kind: 'typo' };
+  // the rescue code is checked before any box code
+  if (rescueCode && code === normaliseCode(rescueCode) && cur < list.length) return { kind: 'rescue' };
   if (cur < list.length) {
     const own = ownCodeOf(list, cur);
     if (own && code === own) {

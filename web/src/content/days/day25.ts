@@ -1,26 +1,26 @@
 import type { Entry } from '../../games/types';
 
-// Day 25: This Is Us (design/puzzles/days20-24.md, revision 2). Moments: personal.ts, timeline25 and day25Note.
+// Day 25: Christmas Morning (design/puzzles/days20-24.md, revision 3).
 const day25: Entry = {
   id: 'D25',
   kind: 'day',
   number: 25,
   date: '2026-12-25',
-  title: 'This Is Us',
+  title: 'Christmas Morning',
   hostIntro: [
-    'Last day, {name}. No tricks today. Well. One.',
-    "Here are six moments from you and {me}. They're out of order.",
-    'Tap them from the very first to the most recent.',
+    'MERRY CHRISTMAS, {name}!',
+    'There is one present left under my tree. It has your name on it.',
+    'Go on. Unwrap it.',
   ],
-  gameType: 'timeline',
-  gameConfig: { source: 'timeline25' },
+  gameType: 'unwrap',
+  gameConfig: { paper: 0.6, bubbles: 12, lidTaps: 5, easy: { paper: 0.3, bubbles: 6, lidTaps: 2 } },
   hints: [
-    { text: 'Start with the easy ends: the very first one, and the very latest.' },
-    { text: "I've written the dates on the cards. Don't tell {me}.", easyMode: true },
+    { text: 'Rub the paper with your finger, like a scratch card. Then keep tapping whatever is in the way.' },
+    { text: "I've loosened everything. It all comes off much faster now.", easyMode: true },
     { text: "It's the HEART. Open the box with the heart on it." },
   ],
   revealText: [
-    'Six moments, in order. And together they make… a HEART.',
+    'Inside: a HEART. Because that is what this whole calendar was made with.',
     'Your last treat is in the box with the heart on it. Then come back: I have RESULTS to announce!',
   ],
   motif: { id: 'heart', name: 'Heart', emoji: '❤️' },

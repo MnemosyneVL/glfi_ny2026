@@ -53,22 +53,27 @@ export const coalSprite: Sprite = {
   ],
 };
 
-// Pip with the mug held in front of his belly (rows 9–13 replaced).
-const mugRows = [
-  '.KKKWMCCCCMWKKK.',
-  '.KKWWMMMMMMMMKK.',
-  'KKKWWMMMMMMWMKKK',
-  '.KKWWMMMMMMMMKK.',
-  '..KKWMMMMMMWKK..',
-];
-const withMug = (rows: string[]) => [...rows.slice(0, 9), ...mugRows, ...rows.slice(14)];
+// Pip holding his mug UP beside his head (days12-15 revision 2): the mug's rim is
+// the highest point of the sprite. MUG_MOUTH gives the mouth's columns (sprite pixels).
+export const MUG_MOUTH = { from: 9, to: 12 }; // cocoa columns, inside the rim
 const mugPalette = { ...pipSprites.happy.palette, M: '#E5484D', C: '#8B5A2B' };
-
-export const pipMugSprite: Sprite = { palette: mugPalette, rows: withMug(pipSprites.happy.rows) };
-export const pipMugShockedSprite: Sprite = {
-  palette: mugPalette,
-  rows: withMug([
-    ...pipSprites.shocked.rows.slice(0, 9),
-    ...pipSprites.happy.rows.slice(9),
-  ]),
-};
+const mugRows = (eyes: [string, string]) => [
+  '........MCCCCM..',
+  '........MMMMMMMM',
+  '........MMMMMM.M',
+  '...KKKK.MMMMMMMM',
+  '..KKKKKK.MMMM...',
+  '.KK' + eyes[0] + 'K.KK....',
+  '.KK' + eyes[1] + 'K.KK....',
+  '.KKBWOOWBKK.....',
+  '.KKKWOOWKKK.....',
+  'KKKWRRRRWKK.....',
+  '.KKWWWWWWKK.....',
+  '.KKWWWWWWKK.....',
+  '.KKWWWWWWKK.....',
+  '..KKWWWWKK......',
+  '..KKKKKKKK......',
+  '..OOO..OOO......',
+];
+export const pipMugSprite: Sprite = { palette: mugPalette, rows: mugRows(['EEKEE', 'EPKEP']) };
+export const pipMugShockedSprite: Sprite = { palette: mugPalette, rows: mugRows(['EEKEE', 'EEKEE']) };

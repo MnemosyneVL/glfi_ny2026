@@ -1,6 +1,6 @@
 import type { GameFactory } from '../types';
 import { h } from '../../ui/dom';
-import { pipSays } from '../../ui/widgets';
+import { guardedButton, pipSays, twoChoices } from '../../ui/widgets';
 import { spriteSvg, type Sprite } from '../../art/sprite';
 import { pipSprites } from '../../art/pip';
 import { motifSprites } from '../../art/motifs';
@@ -69,10 +69,15 @@ export const createSimon: GameFactory = (ctx) => {
   const status = h('p.sm-status');
   const mutedLine = h('p.sm-muted', {}, 'Sound is off: watch who sings!');
   const talk = h('div.sm-talk');
-  const choices = h('div.stack.sm-choices.hidden', {},
-    h('button.btn.primary', { type: 'button', onclick: () => keepGoing() }, `Keep going for the bonus star (${cfg.bonusAt} notes)`),
-    h('button.btn', { type: 'button', onclick: () => finish(false) }, "That's enough singing"),
-  );
+  // two choices side by side, guarded against a shifted tap (engine spec 12.2); made when the choir bows
+  const choices = h('div.sm-choices.hidden');
+  const makeChoices = () => {
+    choices.innerHTML = '';
+    choices.append(twoChoices(
+      guardedButton('btn', "That's enough singing", () => finish(false)),
+      guardedButton('btn.primary', `Keep going for the bonus star (${cfg.bonusAt} notes)`, () => keepGoing()),
+    ));
+  };
   root.append(staff, bigNote, h('div.sm-choir', {}, ...singers.map((s) => s.b)), status, mutedLine, talk, choices);
 
   const paintMuted = () => mutedLine.classList.toggle('hidden', !ctx.sfx.muted());
@@ -142,7 +147,7 @@ export const createSimon: GameFactory = (ctx) => {
       phase = 'listen';
       completed = round;
       ctx.sfx.play('snap');
-      addStaffNote(seq[round - 1]);
+      addStaffNote();
       if (round >= cfg.bonusAt) { t.later(() => finish(true), 700); return; }
       if (!encore && round >= target()) { t.later(bow, 700); return; }
       round++;
@@ -150,13 +155,12 @@ export const createSimon: GameFactory = (ctx) => {
     }
   }
 
-  function addStaffNote(voice: number) {
-    // spread evenly across the staff: slot k of the 9 the song can reach
+  function addStaffNote() {
+    // one identical gold note per completed round, same line, evenly spaced:
+    // the staff must not record the song (days16-19 revision 2)
     const k = staffNotes.children.length;
     const n = h('span.sm-note', {}, '♪');
     n.style.left = `${((k + 0.5) / cfg.bonusAt) * 100}%`;
-    n.style.bottom = `${4 + voice * 7}px`;
-    n.style.color = VOICES[voice].scarf;
     staffNotes.append(n);
   }
 
@@ -164,6 +168,7 @@ export const createSimon: GameFactory = (ctx) => {
     phase = 'bow';
     status.textContent = 'The choir takes a bow!';
     root.classList.add('bowing');
+    makeChoices();
     choices.classList.remove('hidden');
   }
 

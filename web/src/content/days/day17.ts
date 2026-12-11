@@ -15,7 +15,7 @@ const day17: Entry = {
   gameType: 'cipher',
   gameConfig: {
     lines: [
-      { text: 'TURN THE WHEEL TO SEVEN', shift: 3 },
+      { text: 'TURN THE WHEEL TO SEVEN', shift: 11 },
       { text: 'LOOK FOR THE SNOWMAN', shift: 7 },
     ],
   },

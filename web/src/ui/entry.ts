@@ -17,6 +17,7 @@ import { chapters, treasureMapEl } from './treasuremap';
 // The entry screen: intro -> play -> reveal -> code -> result (engine spec 5.3).
 
 let celebrate: string | null = null; // entry id whose result should play the fanfare once
+let rescued: string | null = null; // entry id just skipped with the rescue code (engine spec 12.3)
 
 const HINT_NAMES = ['Nudge', 'Strong hint', 'Just tell me'];
 
@@ -117,17 +118,12 @@ export function renderEntry(
       reducedMotion: reducedMotion(),
       complete: (result) => onComplete(result),
     });
-    setPlayLock(true);
     if (pendingSolve) {
       pendingSolve = false;
       game.solve?.();
     }
   }
 
-  // Engine spec 10.8: no page scrolling while a game is being played.
-  function setPlayLock(on: boolean) {
-    document.documentElement.classList.toggle('play-lock', on);
-  }
 
   function onComplete(result?: { bonus?: boolean }) {
     if (!alive || stage !== 'play') return;
@@ -149,11 +145,20 @@ export function renderEntry(
   }
 
   function showReveal() {
+    const wasRescued = rescued === e.id;
+    rescued = null;
+    if (wasRescued) {
+      // skipped with the rescue code: the (possibly broken) game goes away
+      game?.destroy();
+      game = null;
+      closeAllSheets();
+      clearStage();
+    }
     stage = 'reveal';
-    setPlayLock(false);
     stageEl.classList.remove('playing');
     stageEl.classList.add('scroll', 'revealed');
     const panel = h('section.reveal', {},
+      wasRescued ? pipSays(lines('rescue'), { pose: 'thinking', compact: true, stacked: true }) : null,
       h('div.motif-big', { html: motifSvg(e.motif?.id ?? '', 112) }),
       ...e.revealText.map((t) => h('p.reveal-text', {}, fillVars(t))),
       pipSays([line('revealAsk')], { pose: 'cheering', compact: true }),
@@ -214,7 +219,6 @@ export function renderEntry(
 
   function showResult() {
     stage = 'result';
-    setPlayLock(false);
     game?.destroy();
     game = null;
     closeAllSheets();
@@ -223,6 +227,8 @@ export function renderEntry(
     paintWorth();
     const fresh = celebrate === e.id;
     celebrate = null;
+    const wasRescued = rescued === e.id;
+    rescued = null;
     const s = es();
     const raw = rawScore(base, s);
     const rows: [string, string, string?][] = [['Base', `${base}`]];
@@ -245,7 +251,9 @@ export function renderEntry(
       const solvedCount = chapters().filter((_, i) => i < st().progress).length;
       const next = chapters()[e.number];
       top = [
-        pipSays([...e.revealText.map((t) => fillVars(t)), ...(fresh ? [line('chapterDone')] : [])], { pose: 'cheering', compact: true }),
+        wasRescued
+          ? pipSays(lines('rescue'), { pose: 'thinking', compact: true, stacked: true })
+          : pipSays([...e.revealText.map((t) => fillVars(t)), ...(fresh ? [line('chapterDone')] : [])], { pose: 'cheering', compact: true }),
         h('div.map-card', {}, treasureMapEl(Math.min(solvedCount, e.number), fresh && !reducedMotion())),
         h('h2.entry-title', {}, `Trail marked! Next stop: ${next?.stop?.name ?? ''}.`),
       ];
@@ -361,7 +369,12 @@ export function renderEntry(
         const cur = codeCur();
         const s = st();
         const curId = entries[cur]?.id;
-        const outcome = classifyCode(entries, value, cur, s.progress, curId ? s.local.wrongSeen[curId] : []);
+        const outcome = classifyCode(entries, value, cur, s.progress, curId ? s.local.wrongSeen[curId] : [], config.rescueCode);
+        if (outcome.kind === 'rescue' && curId) {
+          onSolved?.();
+          rescue(cur);
+          return;
+        }
         const wrongBefore = curId ? s.entries[curId].wrong : 0;
         if (curId) {
           s.progress = applyCode(
@@ -427,9 +440,38 @@ export function renderEntry(
   }
 
   // ---------- start ----------
+  /**
+   * Rescue code (engine spec 12.3): the puzzle counts as finished, hints reset to 0,
+   * the bonus is set where the entry has one. Box entries go to the reveal; A1–A4 are solved.
+   */
+  function rescue(cur: number) {
+    const ce = entries[cur];
+    const s = st();
+    s.entries[ce.id].hints = 0;
+    if (ce.bonus) s.entries[ce.id].bonus = true;
+    rescued = ce.id;
+    if (!ce.code) {
+      s.progress = Math.max(s.progress, cur + 1);
+      celebrate = ce.id;
+    }
+    session.commit();
+    paintWorth();
+    sfx.play('hint');
+    if (cur !== index) {
+      go(opts.sandbox ? `#/gm/play/${ce.id}` : entryRoute(ce));
+      return;
+    }
+    if (ce.code) showReveal();
+    else showResult();
+  }
+
   async function start() {
     if (solved()) {
       showResult();
+      return;
+    }
+    if (rescued === e.id && e.code) {
+      showReveal();
       return;
     }
     const t = today();
@@ -465,7 +507,6 @@ export function renderEntry(
 
   return () => {
     alive = false;
-    setPlayLock(false);
     game?.destroy();
     game = null;
     closeAllSheets();

@@ -30,3 +30,22 @@ describe('Day 14 catch', () => {
     expect(slowFactor(10)).toBe(0.7);
   });
 });
+
+import { sweptCatch } from '../src/games/catch/logic';
+describe('Day 14 revision 2: catching at the rim', () => {
+  const rim = 300, mouth = 100;
+  it('an item crossing the band inside the mouth is caught at the rim, not at the bottom', () => {
+    expect(sweptCatch(280, 290, 110, mouth, 50, rim)).toBe(true); // just above the rim (within 14 px)
+    expect(sweptCatch(250, 270, 110, mouth, 50, rim)).toBe(false); // still well above
+    expect(sweptCatch(330, 345, 110, mouth, 50, rim)).toBe(false); // already below the band: missed
+  });
+  it('an item just outside the mouth is not caught', () => {
+    expect(sweptCatch(290, 300, 126, mouth, 50, rim)).toBe(false);
+    expect(sweptCatch(290, 300, 125, mouth, 50, rim)).toBe(true);
+    expect(sweptCatch(290, 300, 132, mouth, 60, rim)).toBe(false);
+    expect(sweptCatch(290, 300, 129, mouth, 60, rim)).toBe(true);
+  });
+  it('a fast item that jumps the whole band in one frame is still caught', () => {
+    expect(sweptCatch(270, 340, 100, mouth, 50, rim)).toBe(true);
+  });
+});

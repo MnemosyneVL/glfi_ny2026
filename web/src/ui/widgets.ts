@@ -106,6 +106,31 @@ export function closeAllSheets() {
   for (const s of openSheets.slice()) s.close();
 }
 
+/**
+ * Engine spec 12.2: a button that cannot be mis-tapped. It acts only on a click whose
+ * pointerdown began on this same button, and it stays disabled for the first 300 ms.
+ * Keyboard clicks (no pointer) still work.
+ */
+export function guardedButton(cls: string, label: string, onPick: () => void): HTMLButtonElement {
+  const b = h('button.' + cls, { type: 'button', disabled: true }, label) as HTMLButtonElement;
+  let downHere = false;
+  b.addEventListener('pointerdown', () => { downHere = true; });
+  b.addEventListener('pointercancel', () => { downHere = false; });
+  b.addEventListener('click', (e) => {
+    const keyboard = (e as MouseEvent).detail === 0;
+    if (!keyboard && !downHere) return;
+    downHere = false;
+    onPick();
+  });
+  setTimeout(() => { b.disabled = false; }, 300);
+  return b;
+}
+
+/** Two choices side by side, equal width, primary on the right (engine spec 12.2). */
+export function twoChoices(secondary: HTMLButtonElement, primary: HTMLButtonElement): HTMLElement {
+  return h('div.two-choices', {}, secondary, primary);
+}
+
 /** A two-button confirm in a sheet. Resolves true for `yes`. */
 export function confirmSheet(opts: {
   title: string;
@@ -122,11 +147,9 @@ export function confirmSheet(opts: {
     });
     s.body.append(
       pipSays(opts.lines, { pose: opts.pose ?? 'thinking', compact: true }),
-      h('div.stack', {},
-        h('button.btn.' + (opts.danger ? 'danger' : 'primary'), {
-          onclick: () => { answered = true; resolve(true); s.close(); },
-        }, opts.yes),
-        h('button.btn', { onclick: () => { answered = true; resolve(false); s.close(); } }, opts.no),
+      twoChoices(
+        guardedButton('btn', opts.no, () => { answered = true; resolve(false); s.close(); }),
+        guardedButton('btn.' + (opts.danger ? 'danger' : 'primary'), opts.yes, () => { answered = true; resolve(true); s.close(); }),
       ),
     );
   });

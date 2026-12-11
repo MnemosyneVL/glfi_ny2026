@@ -107,3 +107,16 @@ The owner needs the calendar to run to Dec 25 ("there has to be a 25"). They lea
 - **The sixteenth motif is a crown:** easy to draw, used nowhere else in the games, and a nod to the paper crowns in British Christmas crackers. Its code is ICICLE.
 - **Save code version 2:** still 24 characters. The five chapters never have a bonus star, so their bonus bits were dropped to make room for the extra day. Version 1 codes are rejected; nobody but the owner had one.
 - **Brim:** the owner prints boxes and lids with a brim against lifting, and keys without. A brim on a key would fuse its spring slots.
+
+### Second phone playtest (2026-12-11)
+
+The owner tested everything except the low-risk text games.
+
+- **Layout shifting under the finger:** the phone's address bar collapsed on first touch, so "Play early" became "I'll wait". Three measures: the page itself no longer scrolls (browsers only collapse their bars when the document scrolls), two-choice sheets put their buttons side by side (the owner's idea: a vertical shift cannot swap them), and sheet buttons ignore taps that did not start on them or that arrive in the first 300 ms.
+- **Rescue code `MAYDAY`** (owner's request): typed into the normal code field it skips a broken puzzle with no points lost. For a box entry it resets that entry's hints, grants its bonus and jumps to the reveal, so she still opens the right box and enters its real code. Wrong-box counts are left alone.
+- **Day 14:** the catching zone moved from Pip's feet up to the mug's rim.
+- **Day 19:** the staff no longer records the song; it could be read back instead of remembered.
+- **Day 22:** a bug stopped the bottom-right tile from ever moving.
+- **Day 17:** judged too easy; a stopgap now, a redesign is in TODO.md.
+- **Day 21:** no change needed. Wrong titles grey out and she retries for free until she has all six.
+- **Day 25 "This Is Us" is dropped.** The owner: "This is not our anniversary, it's Christmas." The relationship timeline came from the original brief's "This Is Us" finale, with invented placeholder dates. It is replaced by **"Christmas Morning"**: she unwraps one last present from Pip (scratch off the paper, pop the bubble wrap, lift a stuck lid) and a heart rises. No personal content needed. The heart motif, code and box stay.

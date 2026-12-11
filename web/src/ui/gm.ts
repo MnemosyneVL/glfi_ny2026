@@ -182,6 +182,7 @@ export function renderGm(root: HTMLElement) {
 
   // --- answer key ---
   const key = section('Answer key', false,
+    h('p', {}, 'Rescue code (skips a broken puzzle, no points lost): ', h('b.mono', {}, config.rescueCode)),
     h('div.table-wrap', {}, h('table.gm-table', {},
       h('tr', {}, ...['Entry', 'Date', 'Motif', 'Code', 'Box'].map((t) => h('th', {}, t))),
       ...entries.map((e) => h('tr', {},
@@ -215,6 +216,7 @@ export function renderGmSheet(root: HTMLElement) {
     ),
     h('article.print-sheet', {},
       h('h1', {}, 'Advent calendar: answer key'),
+      h('p.rescue-line', {}, 'Rescue code: ', h('b.mono', {}, config.rescueCode), ' (typed into “I have a code”, it skips a broken puzzle with no points lost)'),
       h('table.key-table', {},
         h('tr', {}, ...['Entry', 'Date', 'Box', 'Sticker motif', 'Code'].map((t) => h('th', {}, t))),
         ...entries.map((e) => h('tr', {},
