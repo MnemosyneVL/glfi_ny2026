@@ -128,3 +128,7 @@ The owner tested everything except the low-risk text games.
 - **Day 22:** "solved" compares the picture, not tile identity, and the picture was redrawn with one large landmark per tile, after the owner found two tiles hard to tell apart.
 - **Day 13:** unlit letters are blank "?" tiles; the dark letters were readable and gave the answer away. A sweep of the other games removed four motif pictures that were in the page (hidden) before the game was finished.
 - **Motifs that are visible during play by design** (snowflakes to catch, stars to collect, the reindeer guide picture, the stocking pickers, the bare candy cane) stay: the brief allows entering the code before the puzzle is finished, and these games are about doing, not guessing.
+
+### A fifth box size, LONG (2026-12-12)
+
+The owner has candy bars 115 mm long and about 40 × 40 mm in section and wants two per box for the Gift (Day 18) and Star (Day 23) boxes. New size LONG, inner 122 × 96 × 48, bars side by side lying flat. Mix: 5 S, 6 M, 2 L, 2 LONG, the chest. The first draft was 90 wide, using the latch-tip reach from before the hook was added (2.1 mm); the coder pointed out the hooked tip reaches 3.55 mm and sits at bar height, so the width went to 96.

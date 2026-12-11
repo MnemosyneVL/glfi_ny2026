@@ -13,6 +13,11 @@ import { confirmSheet, saveCodeBox, toast } from './widgets';
 
 // Game Master mode (engine spec 6). Not linked from anywhere.
 
+/** Box size as shown in the GM answer key and printable sheet (engine spec 14). */
+function boxLabel(size: string | undefined, none: string): string {
+  return size === 'XL' ? 'Chest' : size === 'LONG' ? 'Long' : size ?? none;
+}
+
 function bar(title: string, back = '#/'): HTMLElement {
   return h('header.topbar.simple-bar', {},
     h('button.icon-btn', { 'aria-label': 'Back', title: 'Back', onclick: () => go(back) }, '⌂'),
@@ -190,7 +195,7 @@ export function renderGm(root: HTMLElement) {
         h('td', {}, shortDate(e.date)),
         h('td', {}, h('span.inline-icon', { html: motifSvg(e.motif?.id ?? '', 20) }), ` ${e.motif?.name ?? ''}`),
         h('td.mono', {}, e.code ?? '(chest)'),
-        h('td', {}, e.boxSize ?? ''),
+        h('td', {}, boxLabel(e.boxSize, '')),
       )),
     )),
   );
@@ -222,7 +227,7 @@ export function renderGmSheet(root: HTMLElement) {
         ...entries.map((e) => h('tr', {},
           h('td', {}, `${e.id} ${e.title}`),
           h('td', {}, shortDate(e.date)),
-          h('td', {}, e.boxSize === 'XL' ? 'Chest' : e.boxSize ?? '–'),
+          h('td', {}, boxLabel(e.boxSize, '–')),
           h('td', {}, e.code ? h('span.print-motif', {}, h('span.inline-icon', { html: motifSvg(e.motif!.id, 18) }), ` ${e.motif!.name}`) : '(no box)'),
           h('td.mono', {}, e.code ?? '–'),
         )),

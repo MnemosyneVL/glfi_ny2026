@@ -23,22 +23,24 @@ Orientation, for reference: boxes and the chest body on their floor; lids **top 
 
 A lid's top face is the one on the bed, so the sticker surface takes on the bed's texture. A smooth sheet gives the sticker the best grip.
 
-## 2. What to print (5 S, 7 M, 3 L, 1 chest: sixteen boxes for the hunt and days 11 to 25)
+## 2. What to print (5 S, 6 M, 2 L, 2 Long, 1 chest: sixteen boxes for the hunt and days 11 to 25)
 
 | Part | File | Qty | Each (g) | Total (g) | Footprint (mm) | Height (mm) |
 |---|---|---|---|---|---|---|
 | Box S | `box_S.stl` | 5 | 12.2 | 60.8 | 52.4 × 44.8 | 31 |
 | Lid S | `lid_S.stl` | 5 | 5.7 | 28.7 | 52.4 × 42.4 | 21.5 |
-| Box M | `box_M.stl` | 7 | 18.6 | 130.1 | 72.4 × 54.8 | 36 |
-| Lid M | `lid_M.stl` | 7 | 9.0 | 63.0 | 72.4 × 52.4 | 21.5 |
-| Box L | `box_L.stl` | 3 | 28.6 | 85.8 | 92.4 × 64.8 | 46 |
-| Lid L | `lid_L.stl` | 3 | 12.8 | 38.3 | 92.4 × 62.4 | 21.5 |
+| Box M | `box_M.stl` | 6 | 18.6 | 111.5 | 72.4 × 54.8 | 36 |
+| Lid M | `lid_M.stl` | 6 | 9.0 | 54.0 | 72.4 × 52.4 | 21.5 |
+| Box L | `box_L.stl` | 2 | 28.6 | 57.2 | 92.4 × 64.8 | 46 |
+| Lid L | `lid_L.stl` | 2 | 12.8 | 25.5 | 92.4 × 62.4 | 21.5 |
+| Box Long (Gift, Star) | `box_LONG.stl` | 2 | 47.7 | 95.4 | 124.4 × 100.8 | 49 |
+| Lid Long | `lid_LONG.stl` | 2 | 23.2 | 46.4 | 124.4 × 98.4 | 21.5 |
 | Chest body | `chest_box.stl` | 1 | 79.6 | 79.6 | 154.4 × 122.1 | 61 |
 | Chest lid | `chest_lid.stl` | 1 | 66.0 | 66.0 | 152.4 × 121.8 | 56.3 |
 | Latch | `latch.stl` / `latch_plate.stl` (20 per plate) | 64 | 0.68 | 43.5 | plate 85.2 × 82.4 | 3.4 |
 | Hinge coupon | `hinge_coupon.stl` | 1 | 15.3 | 15.3 | 78 × 63 | 36.3 |
 
-Total: about **615 g** of PLA, so one 1 kg spool is plenty. Weights are computed from the model volume at 1.24 g/cm³; the parts are nearly all perimeter, so the slicer's figure should be close.
+Total: about **695 g** of PLA, so one 1 kg spool is plenty. Weights are computed from the model volume at 1.24 g/cm³; the parts are nearly all perimeter, so the slicer's figure should be close.
 
 Latches needed: 15 boxes × 4, plus 2 for the chest = 62. All 68 are already printed (separately, without a brim), which leaves 6 spares.
 
@@ -112,6 +114,7 @@ To open: turn both grips to horizontal, pull the latches out, lift the lid by th
 | S | 43.6 × 33.6 | 42 × 32 |
 | M | 63.6 × 43.6 | 62 × 42 |
 | L | 83.6 × 53.6 | 82 × 52 |
+| Long | 115.6 × 89.6 | 114 × 88 |
 | Chest (panel on the flat top, between the straps) | 53.2 × 59.2 | 52 × 58 |
 
 ## 8. If something is off

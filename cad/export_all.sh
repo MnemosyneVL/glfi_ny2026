@@ -56,7 +56,7 @@ if [ "${EXPORT_COUPON_A:-0}" = "1" ]; then stl test_coupon test_coupon S; fi
 if [ "${EXPORT_COUPON_B:-0}" = "1" ]; then stl test_coupon_b test_coupon_b S; fi
 stl latch       latch       S
 stl latch_plate latch_plate S
-for s in S M L; do
+for s in S M L LONG; do
     stl "box_$s" box "$s"
     stl "lid_$s" lid "$s"
 done
@@ -87,6 +87,7 @@ png lid_S_underside  lid            S  50,0,20   perspective
 png lid_S_top        lid            S  145,0,20  perspective
 # one leg window seen from inside the lid, lid in print orientation (legs up)
 png leg_window       leg_window_detail S 90,0,0  ortho
+png assembly_LONG    assembly       LONG 62,0,330 perspective
 
 # XL treasure chest. Front = -y (latches), back = +y (hinges).
 png chest_closed     chest_assembly S  62,0,330  perspective

@@ -584,3 +584,9 @@ The owner wants her to be able to show the calendar off afterwards: every miniga
 - Bonus objectives still announce themselves in replay ("Bonus star!") but nothing is stored.
 - **Home:** when `progress = 20`, the Now card gains a second line under "See your results": "Every game is still here. Tap any day to play it again."
 - Pip line `replay`: "An encore! Go on, show them how it's done."
+
+---
+
+## 14. Addition (2026-12-12): box size LONG
+
+Two boxes change size for long candy bars: **D18 (Gift) and D23 (Star) are now `boxSize: 'LONG'`**. `boxSize` becomes `'S' | 'M' | 'L' | 'LONG' | 'XL'`. Validator counts: 5 S, 6 M, 2 L, 2 LONG, 1 XL. The GM answer key and printable sheet show it as "Long" (and XL as "Chest", as before). Nothing else changes: same motifs, codes, slip lines and games.

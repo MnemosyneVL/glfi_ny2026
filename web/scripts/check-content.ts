@@ -30,7 +30,7 @@ for (const e of entries) {
 const boxEntries = entries.filter((e) => e.kind === 'day' || e.id === 'A5');
 const codes = new Map<string, string>();
 const motifs = new Map<string, string>();
-const sizes: Record<string, number> = { S: 0, M: 0, L: 0, XL: 0 };
+const sizes: Record<string, number> = { S: 0, M: 0, L: 0, LONG: 0, XL: 0 };
 for (const e of boxEntries) {
   if (!e.code) fail(`${e.id}: missing code`);
   else {
@@ -104,7 +104,7 @@ for (const e of entries.filter((x) => x.kind === 'chapter')) {
 for (let i = 1; i < entries.length; i++) {
   if (entries[i].date < entries[i - 1].date) fail(`dates out of sequence at ${entries[i].id}`);
 }
-const want = { S: 5, M: 7, L: 3, XL: 1 }; // engine spec 11: 16 boxes
+const want = { S: 5, M: 6, L: 2, LONG: 2, XL: 1 }; // engine spec 14: 16 boxes
 for (const k of Object.keys(want) as (keyof typeof want)[]) {
   if (sizes[k] !== want[k]) fail(`box sizes: expected ${want[k]} × ${k}, found ${sizes[k]}`);
 }

@@ -29,7 +29,7 @@ export interface Entry {
   bonus?: { description: string };
   motif?: Motif;
   code?: string;
-  boxSize?: 'S' | 'M' | 'L' | 'XL';
+  boxSize?: 'S' | 'M' | 'L' | 'LONG' | 'XL';
   slipLine?: string;
   // chapters only: their stop on the treasure trail (engine spec 10.3)
   stop?: { name: string; icon: string };

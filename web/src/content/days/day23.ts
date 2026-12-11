@@ -22,7 +22,7 @@ const day23: Entry = {
   revealText: ['Ten stars, one sleigh, zero insurance. And together they make… a STAR!', 'Your treat is in the box with the star on it.'],
   motif: { id: 'star', name: 'Star', emoji: '⭐' },
   code: 'CIDER',
-  boxSize: 'L',
+  boxSize: 'LONG',
   slipLine: 'A soft landing.',
 };
 

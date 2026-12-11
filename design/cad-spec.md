@@ -221,3 +221,23 @@ Reuses the already-printed coupon A mini box. One plate, print orientation:
 | Box | floor | ring bevel 45°, keyhole roof (7.4 bridge), vertical lock grooves |
 | Lid | top face | sticker groove on first layers, legs vertical, window flat (3.7 bridge) and ear chamfers at the top of the print |
 | Latch | one flat face | profile only, except the nubs (45° flanks) and the shaft / tab / lip rounding |
+
+---
+
+## 10. Addition (2026-12-12): size LONG
+
+The owner has long candy bars, 115 mm long and about 40 × 40 mm in section, and wants two of them per box for the Gift (Day 18) and Star (Day 23) boxes. A fifth size is added; nothing else about the box, lid or latch changes.
+
+| size | L | W | H |
+|---|---|---|---|
+| LONG | 122 | 96 | 48 |
+
+How it was sized (two bars side by side, lying flat):
+
+- Length 122: bar 115 + 7 slack. The bars are 40 tall in a 48 deep box, so their tops are 8 mm below the rim and stay clear of the lid's 5 mm plug frame and finger pockets at the short ends.
+- Width 96: two bars 80, plus 2 × 3.55 for the locked latch tip on each long side (the hooked tip reaches 3.55 mm past the wall's inner face; the first draft of this section used 2.1, the pre-hook figure, which the coder caught), plus about 9 slack. The tips are at bar height, so this is the dimension that matters.
+- Height 48: bar 40 + 8.
+
+Outer size 124.4 × 98.4 × 49 (100.8 across the rings). Standard latch stations (four, 14.5 from the wall ends on the 124.4 mm walls). Exports: `box_LONG.stl`, `lid_LONG.stl`. Sticker area inside the lid groove: about 115 × 89.
+
+Box mix is now 5 S, 6 M, 2 L, 2 LONG and the chest.

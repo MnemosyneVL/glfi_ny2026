@@ -9,7 +9,7 @@
 //   part = "box" | "lid" | "latch" | "latch_plate" | "test_coupon"
 //        | "test_coupon_b" | "assembly" | "exploded" | "section"
 //        | "interference"
-//   size = "S" | "M" | "L" | "XL" | "coupon"
+//   size = "S" | "M" | "L" | "XL" | "LONG" | "coupon"
 //        ("coupon" = the coupon mini box with its 0.25 lid, for
 //         box / lid / assembly / exploded / section / interference.)
 //
@@ -86,7 +86,8 @@ axial_play    = 0.30;
 sizes = [["S",  [ 50,  40, 30]],
          ["M",  [ 70,  50, 35]],
          ["L",  [ 90,  60, 45]],
-         ["XL", [150, 110, 70]]];
+         ["XL", [150, 110, 70]],
+         ["LONG", [122, 96, 48]]];   // spec section 10: two 115 mm bars side by side
 
 /* [3. Latch station] */
 hole_inset  = 14.5;

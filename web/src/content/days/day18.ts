@@ -22,7 +22,7 @@ const day18: Entry = {
   revealText: ['All six! And the secret picture is… a GIFT!', 'Your treat is in the box with the gift on it.'],
   motif: { id: 'gift', name: 'Gift', emoji: '🎁' },
   code: 'JINGLE',
-  boxSize: 'M',
+  boxSize: 'LONG',
   slipLine: 'Spot on.',
 };
 
