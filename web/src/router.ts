@@ -8,6 +8,7 @@ import { renderEntry } from './ui/entry';
 import { renderHow, renderLoad, renderSave } from './ui/savescreen';
 import { renderResults, syntheticSave } from './ui/results';
 import { renderGm, renderGmGate, renderGmSheet } from './ui/gm';
+import { renderIntro } from './ui/intro';
 
 // Hash router (engine spec 5). Each screen renders into #screen and may return a cleanup.
 
@@ -49,6 +50,7 @@ function resolve(path: string, root: HTMLElement): Cleanup {
   }
 
   if (!a) return renderHome(root);
+  if (a === 'intro') return renderIntro(root);
   if (a === 'save') return renderSave(root);
   if (a === 'results') {
     if (real.state.progress < entries.length) return go('#/');

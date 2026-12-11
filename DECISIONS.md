@@ -68,3 +68,15 @@ Full rules in [design/web-engine-spec.md](design/web-engine-spec.md); Day 11 in 
 - **Day 11 jigsaw:** 4 × 4, no rotation, pieces snap to the board only (not to each other). Easy mode (hint 2) shows a ghost of the picture and doubles the snap distance without resetting anything. Every cell of the picture has its own landmark so the sky is not sixteen identical navy squares.
 - **Placeholder game for the other 18 entries**, so the whole calendar, the GM sheet and the results ceremony can be walked through before the puzzles exist.
 - **Not done by the coder: creating the git repository and pushing.** The deploy workflow is written; publishing waits for the owner's choice of repository name and visibility.
+
+### First phone playtest (2026-12-11): Checkpoint C feedback
+
+Owner's verdict: screen interactions fine, jigsaw great. Three changes followed (engine spec section 10, and [design/puzzles/adventure.md](design/puzzles/adventure.md)).
+
+- **An opening show explains the whole game** before the first screen: the boxes, don't open them yet, one game a day, the picture names the box, how the keys work, the code slip, hints versus wrong boxes, the save code. The playtest showed that a new player with a pile of boxes and a web page cannot tell what to do or whether she is doing it right.
+- **Every screen now says what to do next.** Home has a "Now card" with one sentence and one button. The reveal stage lists the physical steps (find the box, turn the keys, lift the lid, type the code). The result stage says when the next game opens.
+- **The save code is explained and made quieter.** It is described as a backup for moving to another phone, and on the result screen it is a collapsed row, not a big box that looks like something she must act on.
+- **The Grand Adventure is now a treasure hunt: "The Hunt for Frostbeard's Treasure".** The chest will hold chocolate coins and banknotes, so the old "candy heist" with two candy tokens per chapter made no sense and implied she should be receiving something already. Now nothing is won along the way: each chapter moves a marker along a treasure map, and the only reward is the chest at the end. The villain is Captain Frostbeard, a snowman pirate, with a parrot called Polly.
+- **The five chapters keep the brief's puzzle types, re-skinned:** hidden word in a note (now a message in a bottle), rotate-the-pipes (hot cocoa to thaw a boathouse door), three riddles for a 3-digit number (the captain's log), a liar with a fixed pattern (the parrot, who fibs every second answer), and a finale that combines the clues (dig with the compass, then number + password on the chest).
+- **Chain of clues:** COMPASS (A1), the compass (A2), 586 (A3), BARNACLE (A4), all used in A5. A5 shows a "Your clues" strip, so nothing has to be remembered between sessions.
+- **Jigsaw page-scroll while dragging:** a scroll lock during play is attempted; the item stays in [TODO.md](TODO.md) until checked on a real phone, as the owner asked.

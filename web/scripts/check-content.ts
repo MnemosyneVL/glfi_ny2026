@@ -5,6 +5,8 @@ import { fileURLToPath } from 'node:url';
 import { entries } from '../src/content/entries';
 import { motifSprites } from '../src/art/motifs';
 import { registry } from '../src/games/registry';
+import { stopSprites } from '../src/art/stops';
+import { hiddenWord, normaliseAnswer } from '../src/games/adventure/logic';
 
 const errors: string[] = [];
 const fail = (m: string) => errors.push(m);
@@ -54,6 +56,25 @@ for (const e of entries) {
   const expectedDate = e.kind === 'chapter' ? '2026-12-10' : `2026-12-${e.number}`;
   if (e.date !== expectedDate) fail(`${e.id}: date ${e.date}, expected ${expectedDate}`);
 }
+// The treasure hunt (adventure spec 7): stops, and the clues must agree across chapters.
+for (const e of entries.filter((x) => x.kind === 'chapter')) {
+  if (!e.stop?.name) fail(`${e.id}: missing treasure-trail stop`);
+  else if (!stopSprites[e.stop.icon]) fail(`${e.id}: stop icon "${e.stop.icon}" has no sprite in art/stops.ts`);
+}
+{
+  const cfg = (id: string) => entries.find((e) => e.id === id)?.gameConfig as Record<string, unknown> | undefined;
+  const a1 = cfg('A1') as { lines?: string[]; answer?: string } | undefined;
+  const a3 = cfg('A3') as { riddles?: { answer: number }[] } | undefined;
+  const a4 = cfg('A4') as { answer?: string } | undefined;
+  const a5 = cfg('A5') as { number?: string; word?: string } | undefined;
+  if (a1?.lines && normaliseAnswer(hiddenWord(a1.lines)) !== normaliseAnswer(a1.answer ?? '')) {
+    fail(`A1: the bracketed letters spell ${hiddenWord(a1.lines)}, not ${a1.answer}`);
+  }
+  const combo = a3?.riddles?.map((r) => r.answer).join('');
+  if (a5 && combo !== undefined && a5.number !== combo) fail(`A5: number ${a5.number} differs from A3's combination ${combo}`);
+  if (a5 && a4?.answer && normaliseAnswer(a5.word ?? '') !== normaliseAnswer(a4.answer)) fail(`A5: word ${a5.word} differs from A4's answer ${a4.answer}`);
+}
+
 for (let i = 1; i < entries.length; i++) {
   if (entries[i].date < entries[i - 1].date) fail(`dates out of sequence at ${entries[i].id}`);
 }

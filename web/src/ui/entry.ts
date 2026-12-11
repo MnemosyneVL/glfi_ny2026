@@ -12,6 +12,7 @@ import type { Session } from '../state/store';
 import { fillVars, h, line, lines, reducedMotion } from './dom';
 import { go, muteButton, totalOf } from './app';
 import { closeAllSheets, confetti, confirmSheet, openSheet, pipSays, saveCodeBox } from './widgets';
+import { chapters, treasureMapEl } from './treasuremap';
 
 // The entry screen: intro -> play -> reveal -> code -> result (engine spec 5.3).
 
@@ -33,6 +34,7 @@ export function renderEntry(
   let game: GameInstance | null = null;
   let stage: 'intro' | 'play' | 'reveal' | 'result' = 'intro';
   let alive = true;
+  let pendingSolve = false; // hint 3 with solve: true, taken before the game was mounted
 
   const solved = () => index < st().progress;
   // Which entry the code sheet checks against: normally the true current entry;
@@ -75,6 +77,7 @@ export function renderEntry(
   function clearStage() {
     stageEl.innerHTML = '';
     stageEl.className = 'stage';
+    stageEl.scrollTop = 0;
   }
 
   function showIntro() {
@@ -83,15 +86,16 @@ export function renderEntry(
     stageEl.classList.add('scroll');
     const letsGo = h('button.btn.primary.big', { onclick: () => { sfx.play('good'); showPlay(); } }, "Let's go");
     letsGo.style.visibility = 'hidden';
+    const tapHint = h('p.tap-hint.muted', {}, e.hostIntro.length > 1 ? 'Tap Pip to keep listening.' : '');
     stageEl.append(
       h('div.intro', {},
         h('p.eyebrow', {}, label),
         h('h2.entry-title', {}, e.title),
         pipSays(e.hostIntro.map((t) => fillVars(t)), {
           size: 104,
-          onLast: () => { letsGo.style.visibility = 'visible'; },
+          onLast: () => { letsGo.style.visibility = 'visible'; tapHint.textContent = ''; },
         }),
-        h('p.tap-hint.muted', {}, e.hostIntro.length > 1 ? 'Tap Pip to keep listening.' : ''),
+        tapHint,
         letsGo,
       ),
     );
@@ -113,6 +117,16 @@ export function renderEntry(
       reducedMotion: reducedMotion(),
       complete: (result) => onComplete(result),
     });
+    setPlayLock(true);
+    if (pendingSolve) {
+      pendingSolve = false;
+      game.solve?.();
+    }
+  }
+
+  // Engine spec 10.8: no page scrolling while a game is being played.
+  function setPlayLock(on: boolean) {
+    document.documentElement.classList.toggle('play-lock', on);
   }
 
   function onComplete(result?: { bonus?: boolean }) {
@@ -136,12 +150,14 @@ export function renderEntry(
 
   function showReveal() {
     stage = 'reveal';
+    setPlayLock(false);
     stageEl.classList.remove('playing');
     stageEl.classList.add('scroll', 'revealed');
     const panel = h('section.reveal', {},
       h('div.motif-big', { html: motifSvg(e.motif?.id ?? '', 112) }),
       ...e.revealText.map((t) => h('p.reveal-text', {}, fillVars(t))),
       pipSays([line('revealAsk')], { pose: 'cheering', compact: true }),
+      whatToDo(),
       codeForm(),
     );
     stageEl.append(panel);
@@ -151,8 +167,54 @@ export function renderEntry(
     );
   }
 
+  function whatToDo(): HTMLElement {
+    const steps = e.boxSize === 'XL'
+      ? [
+          'Find the big chest with the key on it.',
+          'Turn both keys sideways until they pop, and pull them out.',
+          'Lift the lid by the little tab at the front.',
+          'Type the code word from the slip here.',
+        ]
+      : [
+          `Find the box with the ${(e.motif?.name ?? '').toLowerCase()} on it.`,
+          'Turn all four keys sideways until they pop, and pull them out.',
+          'Lift the lid by its two short ends.',
+          'Type the code word from the slip here.',
+        ];
+    return h('div.card.todo', {}, h('h3', {}, 'What to do now'), h('ol.todo-list', {}, ...steps.map((t) => h('li', {}, t))));
+  }
+
+  /** "What's next" line after a solved entry (engine spec 10.5). */
+  function whatsNext(): HTMLElement | null {
+    const next = entries[index + 1];
+    if (!next) return null;
+    if (next.kind === 'chapter') return null; // the chapter result has its own "Onward!"
+    const when = isBefore(today(), next.date)
+      ? `Day ${next.number} opens on ${shortDate(next.date)}.`
+      : `Day ${next.number} is ready whenever you are.`;
+    return h('p.next-line', {}, `${e.kind === 'day' || e.code ? 'Enjoy your treat! ' : ''}${when}`);
+  }
+
+  function backupRow(): HTMLElement {
+    const body = h('div.backup-body.hidden', {},
+      h('p.muted', {}, 'Only needed to move to another phone. It changes after every game, so always use the newest.'),
+      saveCodeBox(st()),
+    );
+    const toggle = h('button.backup-toggle', {
+      type: 'button',
+      'aria-expanded': 'false',
+      onclick: () => {
+        const open = body.classList.toggle('hidden') === false;
+        toggle.setAttribute('aria-expanded', String(open));
+        toggle.textContent = `${opts.sandbox ? 'Backup (sandbox)' : 'Backup'}: your save code ${open ? '▾' : '▸'}`;
+      },
+    }, `${opts.sandbox ? 'Backup (sandbox)' : 'Backup'}: your save code ▸`);
+    return h('div.backup', {}, toggle, body);
+  }
+
   function showResult() {
     stage = 'result';
+    setPlayLock(false);
     game?.destroy();
     game = null;
     closeAllSheets();
@@ -174,21 +236,54 @@ export function renderEntry(
       h('tr.sum', {}, h('td', {}, 'Points'), h('td', {}, `${pts}`)),
     );
     const done = st().progress >= entries.length;
+    const back = h('button.btn', { onclick: () => go(opts.back) }, opts.sandbox ? 'Back to GM' : 'Back to the calendar');
+    let top: (HTMLElement | null)[];
+    let buttons: (HTMLElement | null)[];
+
+    if (isPlainChapter) {
+      // A1–A4: Pip reads the chapter's revealText above the trail map, which inks itself to the next stop.
+      const solvedCount = chapters().filter((_, i) => i < st().progress).length;
+      const next = chapters()[e.number];
+      top = [
+        pipSays([...e.revealText.map((t) => fillVars(t)), ...(fresh ? [line('chapterDone')] : [])], { pose: 'cheering', compact: true }),
+        h('div.map-card', {}, treasureMapEl(Math.min(solvedCount, e.number), fresh && !reducedMotion())),
+        h('h2.entry-title', {}, `Trail marked! Next stop: ${next?.stop?.name ?? ''}.`),
+      ];
+      const onward = next
+        ? h('button.btn.primary.big', { onclick: () => go(opts.sandbox ? `#/gm/play/${next.id}` : entryRoute(next)) }, 'Onward!')
+        : null;
+      back.textContent = opts.sandbox ? 'Back to GM' : 'Back to the map';
+      buttons = [onward, back];
+    } else if (e.id === 'A5') {
+      top = [
+        fresh ? pipSays([line('treasureFound')], { pose: 'cheering', compact: true }) : null,
+        h('div.map-card', {}, treasureMapEl(5)),
+        h('h2.entry-title', {}, 'TREASURE FOUND! Days 1 to 10, recovered.'),
+      ];
+      buttons = [back];
+      back.classList.add('primary');
+    } else {
+      top = [
+        fresh ? pipSays([line('codeRight')], { pose: 'cheering', compact: true }) : null,
+        h('div.motif-big', { html: motifSvg(e.motif?.id ?? '', 96) }),
+        h('h2.entry-title', {}, fresh ? 'Solved!' : `${label}: solved`),
+      ];
+      if (done && !opts.sandbox) {
+        buttons = [h('p.next-line', {}, 'That was the last box. One thing left…'),
+          h('button.btn.primary.big', { onclick: () => go('#/results') }, 'See your results'), back];
+      } else {
+        back.classList.add('primary');
+        buttons = [back];
+      }
+    }
+
     const body = h('section.result', {},
-      fresh ? pipSays([isPlainChapter ? 'Two candy tokens recovered! Professor Frostbyte is FUMING.' : line('codeRight')], { pose: 'cheering', compact: true }) : null,
-      isPlainChapter
-        ? h('div.tokens.big' + (fresh ? '.collect' : ''), {}, h('span.token.got'), h('span.token.got'))
-        : h('div.motif-big', { html: motifSvg(e.motif?.id ?? '', 96) }),
-      h('h2.entry-title', {}, fresh ? 'Solved!' : `${label}: solved`),
+      ...top,
       table,
       h('p.total-line', {}, 'Total score: ', h('b', {}, `${totalOf(st())}`)),
-      h('h3', {}, opts.sandbox ? 'Save code (sandbox)' : 'Your save code'),
-      saveCodeBox(st()),
-      h('div.stack', {},
-        done && !opts.sandbox ? h('button.btn.primary.big', { onclick: () => go('#/results') }, 'See your results') : null,
-        h('button.btn' + (done && !opts.sandbox ? '' : '.primary'), { onclick: () => go(opts.back) },
-          opts.sandbox ? 'Back to GM' : 'Back to the calendar'),
-      ),
+      isPlainChapter || done ? null : whatsNext(),
+      h('div.stack', {}, ...buttons),
+      backupRow(),
     );
     stageEl.append(body);
     if (fresh) {
@@ -232,6 +327,11 @@ export function renderEntry(
                 session.commit();
                 sfx.play('hint');
                 if (e.hints[step].easyMode) game?.setEasyMode?.(true);
+                if (e.hints[step].solve) {
+                  if (game && stage === 'play') game.solve?.();
+                  else if (stage === 'intro') pendingSolve = true;
+                  sheet.close();
+                }
                 paintWorth();
                 paint();
               },
@@ -297,7 +397,7 @@ export function renderEntry(
         const capped = wrongBefore >= config.wrongBoxCap;
         const ce = entries[cur];
         return h('div', {},
-          pipSays(lines('codeWrongBox', { motif: motifOf(o.entryIndex) }), { pose: 'shocked', compact: true }),
+          pipSays(lines('codeWrongBox', { motif: motifOf(o.entryIndex) }), { pose: 'shocked', compact: true, stacked: true }),
           h('p.penalty', {}, capped ? 'No extra penalty: the wrong-box limit is reached.' : `−${config.wrongBoxCost} points. Worth ${available(baseFor(ce), st().entries[ce.id])} now.`),
         );
       }
@@ -365,6 +465,7 @@ export function renderEntry(
 
   return () => {
     alive = false;
+    setPlayLock(false);
     game?.destroy();
     game = null;
     closeAllSheets();

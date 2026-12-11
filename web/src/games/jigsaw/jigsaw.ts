@@ -197,6 +197,7 @@ export const createJigsaw: GameFactory = (ctx) => {
       for (let col = 0; col < cols; col++) {
         const el = document.createElement('canvas');
         el.className = 'jig-piece loose';
+        el.style.touchAction = 'none';
         const p: Piece = { col, row, el, outline: [], path: null, x: 0, y: 0, scale: TRAY_SCALE, locked: false, z: 0 };
         pieces.push(p);
         root.appendChild(el);
@@ -405,6 +406,11 @@ export const createJigsaw: GameFactory = (ctx) => {
     root.style.height = `${by + S + 8}px`;
   }
 
+  // Engine spec 10.8: while a piece is held, stop the browser from scrolling the page.
+  const onTouchMove = (e: TouchEvent) => {
+    if (drag) e.preventDefault();
+  };
+  root.addEventListener('touchmove', onTouchMove, { passive: false });
   root.addEventListener('pointerdown', onDown);
   root.addEventListener('pointermove', onMove);
   root.addEventListener('pointerup', onUp);
@@ -454,6 +460,7 @@ export const createJigsaw: GameFactory = (ctx) => {
       timers.clear();
       window.clearTimeout(resizeTimer);
       window.removeEventListener('resize', onResize);
+      root.removeEventListener('touchmove', onTouchMove);
       root.removeEventListener('pointerdown', onDown);
       root.removeEventListener('pointermove', onMove);
       root.removeEventListener('pointerup', onUp);

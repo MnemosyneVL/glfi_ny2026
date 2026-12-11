@@ -1,6 +1,6 @@
 # Web game engine spec (Phase 2)
 
-**Revision 1.** Design authority for everything under `/web` except individual puzzles, which get their own spec in `design/puzzles/`. The brief ([advent-calendar-brief.md](../advent-calendar-brief.md), sections 1, 4, 5.4, 6, 7) gives the intent; this document fixes the rules, numbers, formats and wording. Where they differ, this document wins.
+**Revision 2** (section 10 added after the first playtest; it overrides earlier sections where they differ). Design authority for everything under `/web` except individual puzzles, which get their own spec in `design/puzzles/`. The brief ([advent-calendar-brief.md](../advent-calendar-brief.md), sections 1, 4, 5.4, 6, 7) gives the intent; this document fixes the rules, numbers, formats and wording. Where they differ, this document wins.
 
 Ground rules that override every clever idea: fully static, no backend, no anti-cheat or obfuscation, mobile-first (375 px wide, touch), English, original assets only, **keep it light**.
 
@@ -91,7 +91,7 @@ Day 11 is complete (see `design/puzzles/day11-jigsaw.md`). Every other entry is 
 | A2 | The Workshop | key | | | |
 | A3 | The Frozen Library | key | | | |
 | A4 | The Interrogation | key | | | |
-| A5 | The Vault | key / Key / 🔑 | SLEIGH | XL | Ten days of loot, recovered. Professor Frostbyte sends his regards. |
+| A5 | X Marks the Spot | key / Key / 🔑 | SLEIGH | XL | Ten days of treasure, recovered. Captain Frostbeard is furious. |
 | D11 | Jigsaw | moon / Moon / 🌙 | FROST | S | You found the moon. Pip is over it. |
 | D12 | The Case of the Missing Cookies | mitten / Mitten / 🧤 | COCOA | M | Case closed. Evidence is edible. |
 | D13 | How Well Do You Know Us? | bell / Bell / 🔔 | TINSEL | S | Rings a bell, doesn't it? |
@@ -368,7 +368,7 @@ Short, warm, a bit theatrical, never mean. `{name}` is `personal.herName`. Where
 | `codeAlready` | "Already solved! You're thorough. I like that." |
 | `codeWrongBox` | "That's the code from the {motif} box, a different day! 😱" then "Close it back up. No snacking. 👀" |
 | `codeWrongAgain` | "Yes, yes, the {motif} box. I already know about that one. 👀" |
-| `codeVaultEarly` | "The big box?! The vault isn't open yet! Lid back on, detective." |
+| `codeVaultEarly` | "The chest?! We haven't even found the X yet! Lid back on, treasure hunter." |
 | `saveHelp` | "This code is your whole game. Type it on another device and carry on there." |
 | `sandbox` | "SANDBOX: nothing is saved." |
 
@@ -379,3 +379,120 @@ Short, warm, a bit theatrical, never mean. `{name}` is `personal.herName`. Where
 - **Content validator** (`npm run check`): fails on wrong entry count or order; duplicate ids, codes or motif ids among box entries; a code that is not 5–7 letters A–Z; a missing code, motif, box size or slip line on a box entry; fewer than three hints or an empty hint; empty `hostIntro` or `revealText`; a `gameType` missing from the registry; a motif id with no icon; dates out of sequence; box-size counts different from 5 S, 6 M, 3 L, 1 XL. It **warns** (does not fail) on every `TODO(content)` and `TODO(personal)` and prints the count.
 - **Deploy:** `.github/workflows/deploy.yml` builds `/web` on pushes to `main` and publishes `web/dist` with the official Pages actions. The README explains the one-time Pages setting, local commands and how `base: './'` makes the repo name irrelevant.
 - **Do not** create the git repository, commit or push. That step is the owner's.
+
+---
+
+## 10. Revision 2: the opening show, "what now", and the treasure trail
+
+Added after the first playtest (2026-12-11). **Where this section conflicts with sections 1 to 9, this section wins.** What the playtest said: the mechanics are fine, but a new player holding a pile of boxes and a web page does not know what to do or whether she is doing it right; the save code needs explaining; and the adventure's "candy tokens" make no sense (the chest holds chocolate coins and banknotes, and collecting candy per chapter suggests she should be receiving something already). So: an opening that explains the show, one clear instruction on every screen, and the adventure becomes a treasure hunt whose only reward is at the end.
+
+Vocabulary for all player-facing text: the latches are **"keys"**, the XL box is **"the chest"**.
+
+### 10.1 The opening show
+
+Route `#/intro`. Shown automatically right after **New game**, before the home screen. `local.introSeen` records it. Replayable from How to play.
+
+A sequence of cards. Each card: Pip in a pose, one or two short lines in his bubble, an optional small illustration, progress dots, **Back** and **Next**, and **Skip** in the corner (skipping also sets `introSeen`). `{me}` is `personal.myName`.
+
+| # | Pip | Illustration | Lines |
+|---|---|---|---|
+| 1 | cheering | none | "WELCOME to Pip's Advent Party!" / "I'm Pip, your host. This is a real game show, with real prizes, in real boxes." |
+| 2 | happy | three small black boxes, each with a different sticker (moon, bell, star) | "See the black boxes {me} gave you? Each one hides a treat." / "Don't open any of them yet! That's what the show is for." |
+| 3 | happy | one large motif icon | "Every day I have one game for you." / "Win it and I'll show you a picture. Exactly ONE box has that picture on it. That's the box for the day." |
+| 4 | thinking | a key shown twice: upright with a padlock, sideways with an arrow pulling it out | "Each box is locked with little keys." / "Turn every key sideways until it pops, pull it out, then lift the lid." |
+| 5 | happy | a paper slip reading `CODE` | "Inside is a slip of paper with a code word." / "Type it in here. That's how I know you opened the right box." |
+| 6 | shocked | none | "Stuck? Tap Hint. A hint costs a few points. Opening the WRONG box costs a lot more!" / "Your points add up to a secret rank on Dec 24. {me} has promised prizes." |
+| 7 | thinking | a phone with a tick | "Your game is saved on this phone automatically." / "The SAVE CODE is only a backup, for moving to another phone. You can ignore it until then." |
+| 8 | shocked | a rolled treasure map | "Now… a small problem. The first TEN days of the calendar are missing." / "Captain Frostbeard took them and buried them as treasure. But he dropped his map…" |
+
+The last card's button is **"Show me the map"** and goes to the home screen.
+
+### 10.2 Home: one clear instruction
+
+Directly under Pip, a **Now card**: one sentence and one button. It replaces guessing which tile to tap (the tiles still work).
+
+| Situation | Sentence | Button |
+|---|---|---|
+| `progress` < 5 | "Next stop on the treasure trail: {stop name}." | "Start the hunt" if `progress` = 0, otherwise "Continue the hunt" |
+| current entry is a day, its date is today or earlier | "Day {n} is ready!" | "Play Day {n}" |
+| current entry's date is in the future | "That's everything for today. Day {n} opens on {date}." | small secondary: "Play it early" (leads to the normal early-play confirmation) |
+| `progress` = 19 | "You finished the whole calendar!" | "See your results" |
+
+Pip's bubble uses the matching line: `homeHunt`, `homeNew`, `homeWait`, `homeDone`.
+
+### 10.3 The treasure trail
+
+The Grand Adventure is now **"The Hunt for Frostbeard's Treasure"**. There are no candy tokens anywhere.
+
+Chapters gain `stop: { name: string; icon: string }`:
+
+| id | title | stop name | icon id |
+|---|---|---|---|
+| A1 | The Message in the Bottle | Bottle Beach | bottle |
+| A2 | The Boathouse | The Boathouse | boathouse |
+| A3 | The Captain's Log | The Captain's Cabin | logbook |
+| A4 | The Parrot | Polly's Perch | parrot |
+| A5 | X Marks the Spot | The X | chest |
+
+**Home tile:** a treasure map, visibly a different material from the rest of the board: parchment `#F3E3B5` with ink `#5B3A1E`, slightly ragged or dog-eared corners. Heading "Days 1–10" and "The Hunt for Frostbeard's Treasure". Across it, a dotted trail zigzags through the five stops, left to right, ending at a red X beside a small closed chest. Each stop is its 16 × 16 icon with its number.
+
+- reached stops: full ink, a tick stamp, the trail up to them drawn solid;
+- the current stop: a pulsing ring and Pip's head as a marker;
+- stops ahead: faint.
+
+Caption under the trail: "Stop {k} of 5: {stop name}"; when all five are solved: "Treasure found!" and the chest drawn open. Tapping the tile opens the current chapter.
+
+**Chapter result stage** (A1–A4): the same map, with the trail inking itself to the next stop. "Trail marked! Next stop: {next stop name}." Primary button **"Onward!"** opens the next chapter; secondary "Back to the map". **A5's result:** "TREASURE FOUND! Days 1 to 10, recovered."
+
+Five new 16 × 16 icons: bottle (with a rolled note inside), boathouse, logbook, parrot, chest.
+
+### 10.4 Reveal stage: say exactly what to do
+
+After `revealText` and Pip's `revealAsk` line, a numbered card titled **"What to do now"**, then the code field.
+
+For a regular box:
+1. Find the box with the {motif name} on it.
+2. Turn all four keys sideways until they pop, and pull them out.
+3. Lift the lid by its two short ends.
+4. Type the code word from the slip here.
+
+For the chest (`boxSize: 'XL'`):
+1. Find the big chest with the key on it.
+2. Turn both keys sideways until they pop, and pull them out.
+3. Lift the lid by the little tab at the front.
+4. Type the code word from the slip here.
+
+### 10.5 Result stage: what happens next, and a quieter save code
+
+- After the points, one line saying what is next:
+  - next entry's date is in the future: "Enjoy your treat! Day {n} opens on {date}."
+  - next entry is already available: "Enjoy your treat! Day {n} is ready whenever you are."
+  - after D24: "That was the last box. One thing left…" with the **See your results** button.
+- The save code is no longer a large box on this screen. It becomes one collapsed row, **"Backup: your save code ▸"**. Expanded: "Only needed to move to another phone. It changes after every game, so always use the newest." then the code and the two copy buttons.
+
+### 10.6 Save code screen: explain it
+
+At the top, before the code, three short question-and-answer lines:
+
+- **What is this?** Your game is saved on this phone automatically. This code is a backup of your whole game.
+- **When do I need it?** To carry on on another phone or browser, or if this phone ever forgets your game.
+- **How do I use it?** On the other device choose "I have a save code" and type it in. It changes after every game, so always use the newest one.
+
+### 10.7 How to play
+
+Starts with a button **"Watch the intro again"** (`#/intro`). The short rules follow as before.
+
+### 10.8 Page scrolling during play (low priority)
+
+The playtest saw the page scroll while a jigsaw piece was being dragged. While an entry is in its play stage, lock page scrolling (`overflow: hidden` and `overscroll-behavior: none` on the document, restored on leaving the stage). In the jigsaw, put `touch-action: none` on the root and on every piece, and call `preventDefault` from a non-passive `touchmove` listener while a piece is held. If this turns out not to be simple, leave it and say so; it is on the project's TODO list.
+
+### 10.9 Lines added or changed in `pip-lines.ts`
+
+| Key | Lines |
+|---|---|
+| `homeHunt` | "Frostbeard's map is right there, {name}. Shall we?" / "A treasure hunt! I packed snacks. I ate the snacks." |
+| `homeWait` | "All done for today! I'll be here. Practising my drumroll." |
+| `chapterDone` | "Trail marked! We're getting closer, {name}." / "One step nearer the treasure. I can smell chocolate." |
+| `treasureFound` | "WE FOUND IT! I mean YOU found it. I supervised." |
+
+Remove every mention of candy tokens.

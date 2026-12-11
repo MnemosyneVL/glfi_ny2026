@@ -33,7 +33,7 @@ export function stubEntry(e: {
     ],
     revealText: e.code
       ? [`TODO(content): reveal. It's the ${e.motif.name.toLowerCase()}!`]
-      : ['TODO(content): reveal. Two candy tokens recovered!'],
+      : ['TODO(content): reveal.'],
     ...(e.bonus ? { bonus: { description: e.bonus } } : {}),
     ...(e.code ? { motif: e.motif, code: e.code, boxSize: e.boxSize, slipLine: e.slipLine } : { motif: e.motif }),
   };

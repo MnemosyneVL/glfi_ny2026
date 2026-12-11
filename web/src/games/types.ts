@@ -6,6 +6,7 @@ export type EntryId =
 export interface Hint {
   text: string;
   easyMode?: boolean; // only meaningful on hint 2
+  solve?: boolean; // hint 3 only: after showing the text, the engine calls GameInstance.solve()
 }
 
 export interface Motif {
@@ -30,6 +31,8 @@ export interface Entry {
   code?: string;
   boxSize?: 'S' | 'M' | 'L' | 'XL';
   slipLine?: string;
+  // chapters only: their stop on the treasure trail (engine spec 10.3)
+  stop?: { name: string; icon: string };
 }
 
 export type SfxName =
@@ -50,7 +53,8 @@ export interface GameContext {
 
 export interface GameInstance {
   setEasyMode?(on: boolean): void;
-  finishNow?(): void;
+  finishNow?(): void; // GM shortcut: jump to the finished state
+  solve?(): void; // hint 3 with solve: true ("I'll do it for you")
   destroy(): void;
 }
 

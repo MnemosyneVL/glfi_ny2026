@@ -17,6 +17,7 @@ export interface GameState {
     earlyOk: EntryId[];
     muted: boolean;
     started: boolean;
+    introSeen: boolean;
   };
 }
 
@@ -33,7 +34,7 @@ export function freshState(): GameState {
     es[e.id] = freshEntryState();
     ws[e.id] = [];
   }
-  return { progress: 0, entries: es, local: { wrongSeen: ws, earlyOk: [], muted: false, started: false } };
+  return { progress: 0, entries: es, local: { wrongSeen: ws, earlyOk: [], muted: false, started: false, introSeen: false } };
 }
 
 const int03 = (v: unknown): 0 | 1 | 2 | 3 =>
@@ -60,6 +61,7 @@ export function parseState(raw: string | null): GameState {
     }
     s.local.muted = !!o.local?.muted;
     s.local.started = !!o.local?.started;
+    s.local.introSeen = !!o.local?.introSeen;
     return s;
   } catch {
     return freshState();
@@ -123,6 +125,7 @@ export function sandboxSession(progress: number): Session {
   const s = freshState();
   s.progress = progress;
   s.local.started = true;
+  s.local.introSeen = true;
   s.local.muted = realSession().state.local.muted;
   return { state: s, sandbox: true, commit() {} };
 }

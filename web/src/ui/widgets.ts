@@ -22,8 +22,14 @@ export function setPose(el: HTMLElement, pose: PipPose) {
  */
 export function pipSays(
   textLines: string[],
-  opts: { pose?: PipPose; size?: number; onLast?: () => void; compact?: boolean } = {},
+  opts: { pose?: PipPose; size?: number; onLast?: () => void; compact?: boolean; stacked?: boolean } = {},
 ): HTMLElement {
+  if (opts.stacked && textLines.length > 1) {
+    // all lines at once, one paragraph each (sheets and replies: nothing hidden behind a tap)
+    const bubble = h('div.bubble.pop', { role: 'status', 'aria-live': 'polite' }, ...textLines.map((t) => h('p.bubble-text', {}, t)));
+    queueMicrotask(() => opts.onLast?.());
+    return h('div.pip-says' + (opts.compact ? '.compact' : ''), {}, pipEl(opts.pose ?? 'happy', opts.size ?? (opts.compact ? 56 : 80)), bubble);
+  }
   const pip = pipEl(opts.pose ?? 'happy', opts.size ?? (opts.compact ? 56 : 80));
   const text = h('p.bubble-text');
   const more = h('span.bubble-more', { 'aria-hidden': 'true' }, '▸');
@@ -163,7 +169,7 @@ export function saveCodeBox(state: GameState): HTMLElement {
 
 // ---------- Confetti ----------
 
-export function confetti(origin?: { x: number; y: number }) {
+export function confetti(origin?: { x: number; y: number }, opts: { colors?: string[]; discs?: boolean } = {}) {
   if (reducedMotion()) return;
   const cv = h('canvas.confetti');
   const W = window.innerWidth, H = window.innerHeight;
@@ -173,7 +179,7 @@ export function confetti(origin?: { x: number; y: number }) {
   document.body.appendChild(cv);
   const g = cv.getContext('2d')!;
   g.scale(dpr, dpr);
-  const colors = ['#F2C14E', '#F4F6FB', '#6FD08C', '#FF9F45'];
+  const colors = opts.colors ?? ['#F2C14E', '#F4F6FB', '#6FD08C', '#FF9F45'];
   const ox = origin?.x ?? W / 2, oy = origin?.y ?? H * 0.4;
   const parts = Array.from({ length: 90 }, () => {
     const a = Math.random() * Math.PI * 2;
@@ -199,7 +205,11 @@ export function confetti(origin?: { x: number; y: number }) {
       g.translate(p.x, p.y);
       g.rotate(p.r);
       g.fillStyle = p.c;
-      g.fillRect(-p.w / 2, -p.h / 2, p.w, p.h);
+      if (opts.discs) {
+        g.beginPath();
+        g.ellipse(0, 0, p.w * 0.8, p.w * 0.8 * Math.abs(Math.cos(p.r)) + 1, 0, 0, Math.PI * 2);
+        g.fill();
+      } else g.fillRect(-p.w / 2, -p.h / 2, p.w, p.h);
       g.restore();
     }
     if (el < 1800) requestAnimationFrame(step);

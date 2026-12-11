@@ -220,7 +220,7 @@ export function renderGmSheet(root: HTMLElement) {
         ...entries.map((e) => h('tr', {},
           h('td', {}, `${e.id} ${e.title}`),
           h('td', {}, shortDate(e.date)),
-          h('td', {}, e.boxSize ?? '–'),
+          h('td', {}, e.boxSize === 'XL' ? 'Chest' : e.boxSize ?? '–'),
           h('td', {}, e.code ? h('span.print-motif', {}, h('span.inline-icon', { html: motifSvg(e.motif!.id, 18) }), ` ${e.motif!.name}`) : '(no box)'),
           h('td.mono', {}, e.code ?? '–'),
         )),

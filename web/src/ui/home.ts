@@ -7,6 +7,7 @@ import { isBefore, shortDate, today } from '../state/clock';
 import { h, line } from './dom';
 import { go, muteButton, real, scoreChip } from './app';
 import { pipSays } from './widgets';
+import { mapCaption, treasureMapEl } from './treasuremap';
 
 let flash: string | null = null;
 
@@ -22,20 +23,38 @@ export function renderHome(root: HTMLElement) {
   const p = st.progress;
   const cur = entries[p];
   const t = today();
+
+  // Now card (engine spec 10.2): one sentence, one button.
   let pipLine: string;
   let pose: 'happy' | 'shocked' | 'thinking' | 'cheering' = 'happy';
+  let nowText: string;
+  let nowBtn: HTMLElement;
+  if (p >= entries.length) {
+    pipLine = line('homeDone');
+    pose = 'cheering';
+    nowText = 'You finished the whole calendar!';
+    nowBtn = h('button.btn.primary.big', { onclick: () => go('#/results') }, 'See your results');
+  } else if (p < 5) {
+    pipLine = line('homeHunt');
+    nowText = `Next stop on the treasure trail: ${cur.stop?.name ?? cur.title}.`;
+    nowBtn = h('button.btn.primary.big', { onclick: () => { sfx.play('tap'); go(entryRoute(cur)); } }, p === 0 ? 'Start the hunt' : 'Continue the hunt');
+  } else if (!isBefore(t, cur.date)) {
+    pipLine = line('homeNew');
+    nowText = `Day ${cur.number} is ready!`;
+    nowBtn = h('button.btn.primary.big', { onclick: () => { sfx.play('tap'); go(entryRoute(cur)); } }, `Play Day ${cur.number}`);
+  } else {
+    pipLine = line('homeWait');
+    nowText = `That's everything for today. Day ${cur.number} opens on ${shortDate(cur.date)}.`;
+    nowBtn = config.strictDates
+      ? h('span')
+      : h('button.btn.small.now-early', { onclick: () => { sfx.play('tap'); go(entryRoute(cur)); } }, 'Play it early');
+  }
   if (flash) {
     pipLine = flash;
     pose = 'shocked';
     flash = null;
-  } else if (p >= entries.length) {
-    pipLine = line('homeDone');
-    pose = 'cheering';
-  } else if (!isBefore(t, cur.date)) {
-    pipLine = line('homeNew');
-  } else {
-    pipLine = line('homeIdle');
   }
+  const nowCard = h('section.card.now-card', {}, h('p.now-text', {}, nowText), nowBtn);
 
   const header = h('header.topbar.home-bar', {},
     h('h1.app-title', {}, "Pip's Advent", h('br'), 'Party'),
@@ -43,22 +62,17 @@ export function renderHome(root: HTMLElement) {
     muteButton(),
   );
 
-  // Grand Adventure tile
-  const chaptersSolved = Math.min(p, 5);
-  const advCurrent = p < 5;
-  const pips = h('div.chapter-pips', {});
-  for (let i = 0; i < 5; i++) {
-    pips.append(h('span.cpip' + (i < p ? '.solved' : i === p ? '.current' : ''), { title: entries[i].title }, String(i + 1)));
-  }
-  const tokens = h('div.tokens', { 'aria-label': `${chaptersSolved * 2} of 10 candy tokens` });
-  for (let i = 0; i < 10; i++) tokens.append(h('span.token' + (i < chaptersSolved * 2 ? '.got' : ''), {}));
-  const advTarget = entries[advCurrent ? p : 4];
-  const adv = h('button.tile.adventure' + (advCurrent ? '.current' : '.solved'), {
+  // Treasure map tile (engine spec 10.3)
+  const solvedCh = Math.min(p, 5);
+  const advTarget = entries[p < 5 ? p : 4];
+  const adv = h('button.tile.map-tile' + (p < 5 ? '.current-map' : ''), {
+    'aria-label': `The Hunt for Frostbeard's Treasure. ${mapCaption(solvedCh)}`,
     onclick: () => { sfx.play('tap'); go(entryRoute(advTarget)); },
   },
-    h('div.adv-head', {}, h('span.adv-days', {}, 'Days 1–10'), h('span.adv-title', {}, 'The Great Candy Heist')),
-    pips,
-    tokens,
+    h('span.map-days', {}, 'Days 1–10'),
+    h('span.map-title', {}, "The Hunt for Frostbeard's Treasure"),
+    treasureMapEl(solvedCh),
+    h('span.map-caption', {}, mapCaption(solvedCh)),
   );
 
   // Day tiles
@@ -89,9 +103,6 @@ export function renderHome(root: HTMLElement) {
   });
 
   const buttons = h('div.stack.home-buttons', {});
-  if (p >= entries.length) {
-    buttons.append(h('button.btn.primary.big', { onclick: () => go('#/results') }, 'See your results'));
-  }
   buttons.append(
     h('div.row', {},
       h('button.btn', { onclick: () => go('#/save') }, 'Save code'),
@@ -99,7 +110,7 @@ export function renderHome(root: HTMLElement) {
     ),
   );
 
-  root.append(header, h('main.page', {}, pipSays([pipLine], { pose }), adv, grid, buttons));
+  root.append(header, h('main.page', {}, pipSays([pipLine], { pose }), nowCard, adv, grid, buttons));
 }
 
 function renderFirstVisit(root: HTMLElement) {
@@ -119,7 +130,7 @@ function renderFirstVisit(root: HTMLElement) {
     sfx.play('good');
     real.state.local.started = true;
     real.commit();
-    go('#/');
+    go(real.state.local.introSeen ? '#/' : '#/intro');
   };
 
   root.append(
