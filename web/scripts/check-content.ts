@@ -7,6 +7,7 @@ import { motifSprites } from '../src/art/motifs';
 import { registry } from '../src/games/registry';
 import { stopSprites } from '../src/art/stops';
 import { hiddenWord, normaliseAnswer } from '../src/games/adventure/logic';
+import { quiz13 } from '../src/content/personal';
 
 const errors: string[] = [];
 const fail = (m: string) => errors.push(m);
@@ -74,6 +75,14 @@ for (const e of entries.filter((x) => x.kind === 'chapter')) {
   if (a5 && combo !== undefined && a5.number !== combo) fail(`A5: number ${a5.number} differs from A3's combination ${combo}`);
   if (a5 && a4?.answer && normaliseAnswer(a5.word ?? '') !== normaliseAnswer(a4.answer)) fail(`A5: word ${a5.word} differs from A4's answer ${a4.answer}`);
 }
+
+// Day 13 quiz (days12-15 spec): 8 questions, 4 non-empty options, answer in range.
+if (quiz13.length !== 8) fail(`quiz13: expected 8 questions, found ${quiz13.length}`);
+quiz13.forEach((q, i) => {
+  if (!q.question?.trim()) fail(`quiz13[${i + 1}]: empty question`);
+  if (q.options?.length !== 4 || q.options.some((o) => !o?.trim())) fail(`quiz13[${i + 1}]: needs 4 non-empty options`);
+  if (!Number.isInteger(q.answer) || q.answer < 0 || q.answer > 3) fail(`quiz13[${i + 1}]: answer must be 0 to 3`);
+});
 
 for (let i = 1; i < entries.length; i++) {
   if (entries[i].date < entries[i - 1].date) fail(`dates out of sequence at ${entries[i].id}`);

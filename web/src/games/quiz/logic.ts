@@ -1,0 +1,25 @@
+import { mulberry32 } from '../jigsaw/cut';
+
+// Day 13 pure logic (design/puzzles/days12-15.md).
+
+/** Seeded display order of the four options; `right` is where the answer ends up. */
+export function shuffledOptions(answer: number, count: number, seed: number): { order: number[]; right: number } {
+  const rnd = mulberry32(seed);
+  const order = Array.from({ length: count }, (_, i) => i);
+  for (let i = order.length - 1; i > 0; i--) {
+    const j = Math.floor(rnd() * (i + 1));
+    [order[i], order[j]] = [order[j], order[i]];
+  }
+  return { order, right: order.indexOf(answer) };
+}
+
+/** The wrong option (original index) that stays visible in easy mode. */
+export function easyKeep(answer: number, count: number, seed: number): number {
+  const wrong = Array.from({ length: count }, (_, i) => i).filter((i) => i !== answer);
+  return wrong[Math.floor(mulberry32(seed * 7 + 3)() * wrong.length)];
+}
+
+/** How many letters of the word are lit after `done` questions (2, 4, 6, 8 -> 1, 2, 3, 4). */
+export function litLetters(done: number, questions: number, letters: number): number {
+  return Math.floor((done * letters) / questions);
+}

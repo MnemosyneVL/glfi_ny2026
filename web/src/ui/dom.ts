@@ -27,7 +27,7 @@ export function h(tag: string, attrs: Attrs = {}, ...children: Child[]): HTMLEle
 }
 
 export function fillVars(text: string, vars: Record<string, string> = {}): string {
-  return text.replace(/\{(\w+)\}/g, (all, k) => (k === 'name' ? personal.herName : vars[k] ?? all));
+  return text.replace(/\{(\w+)\}/g, (all, k) => vars[k] ?? (k === 'name' ? personal.herName : k === 'me' ? personal.myName : all));
 }
 
 /** One of Pip's lines for `key`, picked at random, with {placeholders} filled in. */

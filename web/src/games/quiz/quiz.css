@@ -1,0 +1,18 @@
+/* Day 13: quiz */
+.qz { padding: 14px 16px 20px; display: flex; flex-direction: column; gap: 12px; }
+.qz > * { flex-shrink: 0; }
+.qz-word { display: flex; justify-content: center; gap: 10px; }
+.qz-letter { width: 52px; height: 58px; display: flex; align-items: center; justify-content: center; border-radius: 10px;
+  font-family: var(--head); font-size: 26px; background: var(--panel); color: #2A3260; transition: all 300ms ease; }
+.qz-letter.lit { background: var(--gold); color: var(--night); box-shadow: 0 0 18px rgba(242, 193, 78, 0.6); }
+.qz-label { font-family: var(--head); font-size: 12px; color: var(--mist); margin: 0; text-align: center; }
+.qz-question { font-family: var(--body); font-weight: 800; font-size: 20px; color: var(--snow); line-height: 1.3; text-align: center; margin: 0; }
+.qz-options { display: flex; flex-direction: column; gap: 10px; }
+.qz-opt { justify-content: flex-start; text-align: left; }
+.qz-opt.out { opacity: 0.35; text-decoration: line-through; }
+.qz-opt.right { background: var(--mint); color: var(--night); box-shadow: 0 4px 0 #3f9a5d; opacity: 1; }
+.qz-bell { display: flex; justify-content: center; padding-top: 20px; }
+.qz-bell svg { image-rendering: pixelated; transform-origin: 50% 5%; }
+.qz-bell.ring svg { animation: bellswing 0.5s ease-in-out 3 alternate; }
+@keyframes bellswing { from { transform: rotate(-18deg); } to { transform: rotate(18deg); } }
+@media (prefers-reduced-motion: reduce) { .qz-bell.ring svg { animation: none; } }

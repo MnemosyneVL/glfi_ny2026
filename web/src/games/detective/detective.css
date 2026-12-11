@@ -1,0 +1,35 @@
+/* Day 12: detective */
+.dt { padding: 12px 16px 20px; display: flex; flex-direction: column; gap: 8px; }
+.dt > * { flex-shrink: 0; }
+.dt-row-title { font-family: var(--head); font-size: 12px; color: var(--gold); margin: 6px 0 0; }
+.dt-row { display: grid; gap: 8px; }
+.dt-row.three { grid-template-columns: repeat(3, 1fr); }
+.dt-row.four { grid-template-columns: repeat(2, 1fr); }
+.dt-card {
+  position: relative; display: flex; flex-direction: column; align-items: center; gap: 2px;
+  min-height: 44px; padding: 8px 4px; border: 0; border-radius: 14px; background: var(--panel); color: var(--snow);
+  font: inherit; cursor: pointer; touch-action: manipulation; box-shadow: 0 3px 0 #111735;
+}
+.dt-clue { flex-direction: row; justify-content: flex-start; gap: 8px; padding: 8px 10px; text-align: left; }
+.dt-card svg, .dt-big svg, .dt-portrait svg { display: block; image-rendering: pixelated; }
+.dt-name { font-weight: 800; font-size: 15px; line-height: 1.2; }
+.dt-job { font-size: 13px; color: var(--mist); }
+.dt-tick { display: none; position: absolute; top: 4px; right: 6px; color: var(--mint); font-weight: 800; }
+.dt-card.seen .dt-tick { display: block; }
+.dt-notes { border: 2px dashed var(--gold); padding: 10px 12px; }
+.dt-notes-title { font-family: var(--head); font-size: 12px; color: var(--gold); margin: 0 0 4px; }
+.dt-backdrop { position: fixed; inset: 0; z-index: 30; background: rgba(5, 8, 20, 0.6); display: flex; align-items: flex-end; justify-content: center; }
+.dt-sheet { width: 100%; max-width: 480px; max-height: 85dvh; overflow-y: auto; background: var(--panel); border-radius: 22px 22px 0 0;
+  padding: 14px 16px calc(20px + var(--safe-b)); display: flex; flex-direction: column; gap: 10px; }
+.dt-sheet h2 { font-size: 12px; }
+.dt-sheet-body { display: flex; flex-direction: column; gap: 12px; }
+.dt-big { display: flex; justify-content: center; }
+.dt-clue-text { font-size: 18px; font-weight: 600; }
+.dt-bubble { margin-bottom: 0; }
+.dt-bubble::before { display: none; }
+.dt-q { width: 100%; }
+.dt-q.asked { opacity: 0.75; }
+.dt-qa { display: flex; flex-direction: column; gap: 6px; }
+.dt-accuse { justify-content: flex-start; gap: 12px; }
+.dt-accuse[disabled] { opacity: 0.6; }
+.dt-confess .bubble { font-size: 17px; }
