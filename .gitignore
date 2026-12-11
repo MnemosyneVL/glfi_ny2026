@@ -1,0 +1,15 @@
+# local tools (portable OpenSCAD etc.)
+.tools/
+
+# web
+node_modules/
+dist/
+*.local
+
+# OS / editor
+.DS_Store
+Thumbs.db
+.vscode/
+
+# local Claude Code config
+.claude/
