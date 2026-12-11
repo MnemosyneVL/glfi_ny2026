@@ -1,7 +1,7 @@
 export type EntryId =
   | 'A1' | 'A2' | 'A3' | 'A4' | 'A5'
   | 'D11' | 'D12' | 'D13' | 'D14' | 'D15' | 'D16' | 'D17'
-  | 'D18' | 'D19' | 'D20' | 'D21' | 'D22' | 'D23' | 'D24';
+  | 'D18' | 'D19' | 'D20' | 'D21' | 'D22' | 'D23' | 'D24' | 'D25';
 
 export interface Hint {
   text: string;

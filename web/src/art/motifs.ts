@@ -308,6 +308,27 @@ export const motifSprites: Record<string, Sprite> = {
       '................',
     ],
   },
+  crown: {
+    palette: { Y: gold, D: goldDark, R: red },
+    rows: [
+      '................',
+      '................',
+      '.R.....RR.....R.',
+      '.Y.....YY.....Y.',
+      '.YY...YYYY...YY.',
+      '.YYY.YYYYYY.YYY.',
+      '.YYYYYYYYYYYYYY.',
+      '.YYYYYYYYYYYYYY.',
+      '.YYYYYYYYYYYYYY.',
+      '.YYRRYYYYYYRRYY.',
+      '.YYRRYYDDYYRRYY.',
+      '.YYYYYYYYYYYYYY.',
+      '.DDDDDDDDDDDDDD.',
+      '................',
+      '................',
+      '................',
+    ],
+  },
   heart: {
     palette: { R: red, P: '#FF9FB0' },
     rows: [

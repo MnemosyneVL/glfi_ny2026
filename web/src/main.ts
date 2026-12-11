@@ -16,6 +16,7 @@ import './games/emojiquiz/emojiquiz.css';
 import './games/slide/slide.css';
 import './games/sleigh/sleigh.css';
 import './games/timeline/timeline.css';
+import './games/dots/dots.css';
 import { unlockAudio } from './audio/sfx';
 import { startRouter } from './router';
 import { startSnow } from './ui/widgets';

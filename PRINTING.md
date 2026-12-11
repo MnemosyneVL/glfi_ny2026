@@ -15,7 +15,7 @@ Use **the same printer profile and the same filament as the two coupons**. The f
 | Top / bottom layers | 5 | floor and lid plate are 1.0 mm |
 | Infill | 15 % | almost nothing is thick enough to have any |
 | Supports | none | every overhang is 45° or a short bridge |
-| Brim / raft | none | |
+| Brim / raft | a brim on boxes and lids is fine if the bed needs it; **never on latches** | a brim would fuse the two thin slots that let the key spring |
 | Part cooling | full after layer 1 | small bridges at every latch station; 45° overhangs on the chest lid |
 | Elephant-foot compensation | whatever the coupons used | affects how the key fits its keyhole |
 
@@ -23,14 +23,14 @@ Orientation, for reference: boxes and the chest body on their floor; lids **top 
 
 A lid's top face is the one on the bed, so the sticker surface takes on the bed's texture. A smooth sheet gives the sticker the best grip.
 
-## 2. What to print (default mix: 5 S, 6 M, 3 L, 1 chest)
+## 2. What to print (5 S, 7 M, 3 L, 1 chest: sixteen boxes for the hunt and days 11 to 25)
 
 | Part | File | Qty | Each (g) | Total (g) | Footprint (mm) | Height (mm) |
 |---|---|---|---|---|---|---|
 | Box S | `box_S.stl` | 5 | 12.2 | 60.8 | 52.4 × 44.8 | 31 |
 | Lid S | `lid_S.stl` | 5 | 5.7 | 28.7 | 52.4 × 42.4 | 21.5 |
-| Box M | `box_M.stl` | 6 | 18.6 | 111.5 | 72.4 × 54.8 | 36 |
-| Lid M | `lid_M.stl` | 6 | 9.0 | 54.0 | 72.4 × 52.4 | 21.5 |
+| Box M | `box_M.stl` | 7 | 18.6 | 130.1 | 72.4 × 54.8 | 36 |
+| Lid M | `lid_M.stl` | 7 | 9.0 | 63.0 | 72.4 × 52.4 | 21.5 |
 | Box L | `box_L.stl` | 3 | 28.6 | 85.8 | 92.4 × 64.8 | 46 |
 | Lid L | `lid_L.stl` | 3 | 12.8 | 38.3 | 92.4 × 62.4 | 21.5 |
 | Chest body | `chest_box.stl` | 1 | 79.6 | 79.6 | 154.4 × 122.1 | 61 |
@@ -38,9 +38,9 @@ A lid's top face is the one on the bed, so the sticker surface takes on the bed'
 | Latch | `latch.stl` / `latch_plate.stl` (20 per plate) | 64 | 0.68 | 43.5 | plate 85.2 × 82.4 | 3.4 |
 | Hinge coupon | `hinge_coupon.stl` | 1 | 15.3 | 15.3 | 78 × 63 | 36.3 |
 
-Total: about **585 g** of PLA, so one 1 kg spool is plenty. Weights are computed from the model volume at 1.24 g/cm³; the parts are nearly all perimeter, so the slicer's figure should be close.
+Total: about **615 g** of PLA, so one 1 kg spool is plenty. Weights are computed from the model volume at 1.24 g/cm³; the parts are nearly all perimeter, so the slicer's figure should be close.
 
-Latches needed: 14 boxes × 4, plus 2 for the chest = 58. The plan below prints 64, which leaves 6 spares.
+Latches needed: 15 boxes × 4, plus 2 for the chest = 62. All 68 are already printed (separately, without a brim), which leaves 6 spares.
 
 Footprints include the latch rings and, for the chest, the hinge lugs and arms. The smallest bed that takes the chest is about 156 × 124 mm.
 
@@ -58,10 +58,10 @@ The hinge coupon has been printed and passed (wire fit and hinge both good), so 
 | 3 | chest lid, 4 lid S, 2 lid M | 107 | about 10.5 × |
 | 4 | 3 box L, 3 lid L | 124 | about 12 × |
 | 5 | 6 box M | 112 | about 11 × |
-| 6 | 4 lid M | 36 | about 3.5 × |
-| 7, 8, 9 | `latch_plate.stl` (20 latches each) | 14 each | about 1.3 × each |
+| 6 | 5 lid M, 1 box M (the extra M box is Day 24) | 64 | about 6 × |
+| done | latches: 68 printed | | |
 
-I have no slicer here, so I cannot give real print times. Coupon A was 10 g; the last column is simply each plate's weight divided by that. Multiply by however long coupon A took on your printer for a rough figure (the whole set is about 58 ×). Your slicer's estimate replaces this the moment you load a plate.
+I have no slicer here, so I cannot give real print times. Coupon A was 10 g; the last column is simply each plate's weight divided by that. Multiply by however long coupon A took on your printer for a rough figure (the whole set is about 61 ×). Your slicer's estimate replaces this the moment you load a plate.
 
 How the plates fit: plate 2 puts the chest body in one corner and the four S boxes in the 60 mm strip beside it. Plate 3 does the same with the chest lid, with two M lids in the strip in front. Plate 4 is two columns by three rows. Plate 5 is three across by two deep with the M boxes turned 90°. Any slicer's auto-arrange will find these.
 

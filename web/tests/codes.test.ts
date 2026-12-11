@@ -58,6 +58,7 @@ describe('code entry outcomes (engine spec 3.4)', () => {
   });
 
   it('with everything solved, every code is "already"', () => {
-    expect(classifyCode(entries, 'TOASTY', 19, 19, [])).toEqual({ kind: 'already', entryIndex: idx('D24') });
+    expect(classifyCode(entries, 'TOASTY', 20, 20, [])).toEqual({ kind: 'already', entryIndex: idx('D25') });
+    expect(classifyCode(entries, 'ICICLE', 20, 20, [])).toEqual({ kind: 'already', entryIndex: idx('D24') });
   });
 });

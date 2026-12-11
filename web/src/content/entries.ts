@@ -18,11 +18,12 @@ import d21 from './days/day21';
 import d22 from './days/day22';
 import d23 from './days/day23';
 import d24 from './days/day24';
+import d25 from './days/day25';
 
-// The 19 entries, always in this order (engine spec 2).
-export const entries: Entry[] = [a1, a2, a3, a4, a5, d11, d12, d13, d14, d15, d16, d17, d18, d19, d20, d21, d22, d23, d24];
+// The 20 entries, always in this order (engine spec 2 and 11).
+export const entries: Entry[] = [a1, a2, a3, a4, a5, d11, d12, d13, d14, d15, d16, d17, d18, d19, d20, d21, d22, d23, d24, d25];
 
-export const ENTRY_COUNT = 19;
+export const ENTRY_COUNT = entries.length;
 
 export function entryIndex(id: string): number {
   return entries.findIndex((e) => e.id === id);

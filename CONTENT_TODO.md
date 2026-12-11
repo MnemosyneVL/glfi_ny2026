@@ -13,7 +13,7 @@ Reminder: the repository is public, so anything you put here can be read in the 
 
 ## 2. Closing message (results ceremony, after the rank)
 
-`closingMessage`: a few short lines from you, shown one at a time at the very end on Dec 24.
+`closingMessage`: a few short lines from you, shown one at a time at the very end, after the Day 25 box.
 
 ## 3. Day 13: "How Well Do You Know Us?" (8 questions)
 
@@ -30,13 +30,13 @@ The placeholders, to replace or keep as inspiration:
 7. What do I always order?
 8. What is our song?
 
-## 4. Day 24: "This Is Us" (6 moments, in order)
+## 4. Day 25: "This Is Us" (6 moments, in order)
 
-`timeline24`: six moments from your relationship, **in the order they happened**. For each: a short title (what she sees on the card), when it was (shown once she places it, and on the cards in easy mode), and one line from you that appears when she gets it right.
+`timeline25`: six moments from your relationship, **in the order they happened**. For each: a short title (what she sees on the card), when it was (shown once she places it, and on the cards in easy mode), and one line from you that appears when she gets it right.
 
 Placeholders: the day we met · our first date · our first trip · "the great kitchen disaster" · the best surprise · this Christmas.
 
-`day24Note`: a few lines from you that appear when the timeline turns into a heart, just before she opens the last box.
+`day25Note`: a few lines from you that appear when the timeline turns into a heart, just before she opens the last box.
 
 ## 5. Optional
 

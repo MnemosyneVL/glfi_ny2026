@@ -43,8 +43,8 @@ export interface Moment {
   note: string; // a line from {me}
 }
 
-// Day 24 "This Is Us": six moments, in true chronological order (the game shuffles them).
-export const timeline24: Moment[] = [
+// Day 25 "This Is Us": six moments, in true chronological order (the game shuffles them).
+export const timeline25: Moment[] = [
   // TODO(personal): moment 1
   { title: 'The day we met', when: 'Spring, year one', note: 'I knew within about four minutes.' },
   // TODO(personal): moment 2
@@ -59,8 +59,8 @@ export const timeline24: Moment[] = [
   { title: 'This Christmas', when: 'Right now', note: 'And you solved a whole advent calendar.' },
 ];
 
-// Day 24: the note that appears when the timeline has become a heart. {me} is myName.
-export const day24Note: string[] = [
+// Day 25: the note that appears when the timeline has become a heart. {me} is myName.
+export const day25Note: string[] = [
   'TODO(personal): a few lines for the very end.',
   'Thank you for playing along with a penguin for two weeks.',
   'Merry Christmas. — {me}',

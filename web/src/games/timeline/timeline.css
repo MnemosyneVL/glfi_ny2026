@@ -1,4 +1,4 @@
-/* Day 24: this is us */
+/* Day 25: this is us */
 .tl { padding: 12px 16px 20px; display: flex; flex-direction: column; gap: 12px; }
 .tl > * { flex-shrink: 0; }
 .tl-line { position: relative; display: flex; flex-direction: column; gap: 6px; padding-left: 18px; transition: opacity 800ms ease, transform 800ms ease; }

@@ -19,6 +19,7 @@ import { createEmojiQuiz } from './emojiquiz/emojiquiz';
 import { createSlide } from './slide/slide';
 import { createSleigh } from './sleigh/sleigh';
 import { createTimeline } from './timeline/timeline';
+import { createDots } from './dots/dots';
 
 export const registry: Record<string, GameFactory> = {
   placeholder: createPlaceholder,
@@ -41,4 +42,5 @@ export const registry: Record<string, GameFactory> = {
   slide: createSlide,
   sleigh: createSleigh,
   timeline: createTimeline,
+  dots: createDots,
 };

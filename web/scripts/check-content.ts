@@ -7,15 +7,16 @@ import { motifSprites } from '../src/art/motifs';
 import { registry } from '../src/games/registry';
 import { stopSprites } from '../src/art/stops';
 import { hiddenWord, normaliseAnswer } from '../src/games/adventure/logic';
-import { quiz13, timeline24, day24Note } from '../src/content/personal';
+import { quiz13, timeline25, day25Note } from '../src/content/personal';
 import { NUMBER_WORDS } from '../src/games/cipher/logic';
 
 const errors: string[] = [];
 const fail = (m: string) => errors.push(m);
 
-const ORDER = ['A1', 'A2', 'A3', 'A4', 'A5', ...Array.from({ length: 14 }, (_, i) => `D${11 + i}`)];
+// engine spec 11: A1–A5, then D11–D25
+const ORDER = ['A1', 'A2', 'A3', 'A4', 'A5', ...Array.from({ length: 15 }, (_, i) => `D${11 + i}`)];
 
-if (entries.length !== 19) fail(`expected 19 entries, found ${entries.length}`);
+if (entries.length !== ORDER.length) fail(`expected ${ORDER.length} entries, found ${entries.length}`);
 entries.forEach((e, i) => {
   if (e.id !== ORDER[i]) fail(`entry ${i} should be ${ORDER[i]}, found ${e.id}`);
 });
@@ -94,17 +95,17 @@ quiz13.forEach((q, i) => {
   }
 }
 
-// Day 24 timeline: six moments with title, when and note; a closing note.
-if (timeline24.length !== 6) fail(`timeline24: expected 6 moments, found ${timeline24.length}`);
-timeline24.forEach((m, i) => {
-  if (!m.title?.trim() || !m.when?.trim() || !m.note?.trim()) fail(`timeline24[${i + 1}]: title, when and note must all be filled in`);
+// Day 25 timeline: six moments with title, when and note; a closing note.
+if (timeline25.length !== 6) fail(`timeline25: expected 6 moments, found ${timeline25.length}`);
+timeline25.forEach((m, i) => {
+  if (!m.title?.trim() || !m.when?.trim() || !m.note?.trim()) fail(`timeline25[${i + 1}]: title, when and note must all be filled in`);
 });
-if (!day24Note.length || day24Note.every((l) => !l.trim())) fail('day24Note is empty');
+if (!day25Note.length || day25Note.every((l) => !l.trim())) fail('day25Note is empty');
 
 for (let i = 1; i < entries.length; i++) {
   if (entries[i].date < entries[i - 1].date) fail(`dates out of sequence at ${entries[i].id}`);
 }
-const want = { S: 5, M: 6, L: 3, XL: 1 };
+const want = { S: 5, M: 7, L: 3, XL: 1 }; // engine spec 11: 16 boxes
 for (const k of Object.keys(want) as (keyof typeof want)[]) {
   if (sizes[k] !== want[k]) fail(`box sizes: expected ${want[k]} × ${k}, found ${sizes[k]}`);
 }
@@ -135,6 +136,12 @@ if (todos.length || stubTodos) {
   for (const t of todos) console.warn(`  ${t}`);
 }
 
+if (errors.length) {
+  console.error(`\ncontent check FAILED (${errors.length}):`);
+  for (const e of errors) console.error(`  ✗ ${e}`);
+  process.exit(1);
+}
+if (boxEntries.length !== 16) fail(`expected 16 boxes, found ${boxEntries.length}`);
 if (errors.length) {
   console.error(`\ncontent check FAILED (${errors.length}):`);
   for (const e of errors) console.error(`  ✗ ${e}`);

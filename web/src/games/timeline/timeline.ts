@@ -3,14 +3,14 @@ import { fillVars, h } from '../../ui/dom';
 import { pipSays } from '../../ui/widgets';
 import { spriteSvg } from '../../art/sprite';
 import { motifSprites } from '../../art/motifs';
-import { day24Note, timeline24, type Moment } from '../../content/personal';
+import { day25Note, timeline25, type Moment } from '../../content/personal';
 import { shake, timerBag } from '../adventure/shared';
 import { isNext, shuffleOrder } from './logic';
 
-// Day 24: This Is Us (design/puzzles/days20-24.md).
+// Day 25: This Is Us (design/puzzles/days20-24.md, revision 2).
 
 interface Cfg { source: string }
-const SOURCES: Record<string, Moment[]> = { timeline24 };
+const SOURCES: Record<string, Moment[]> = { timeline25 };
 const AWW = ['Aww.', "I'm fine. Something in my eye.", "That one's my favourite. I say that every time."];
 
 export const createTimeline: GameFactory = (ctx) => {
@@ -75,7 +75,7 @@ export const createTimeline: GameFactory = (ctx) => {
         ctx.sfx.play('good');
         t.later(() => {
           note.innerHTML = '';
-          note.append(...day24Note.map((l) => h('p', {}, fillVars(l))),
+          note.append(...day25Note.map((l) => h('p', {}, fillVars(l))),
             h('button.btn.primary', { type: 'button', onclick: () => ctx.complete() }, 'Continue'));
           note.classList.remove('hidden');
           note.scrollIntoView({ block: 'nearest' });

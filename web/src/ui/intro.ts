@@ -49,7 +49,7 @@ const CARDS: Card[] = [
   { pose: 'happy', art: ART.motif, lines: ['Every day I have one game for you.', "Win it and I'll show you a picture. Exactly ONE box has that picture on it. That's the box for the day."] },
   { pose: 'thinking', art: ART.keys, lines: ['Each box is locked with little keys.', 'Turn every key sideways until it pops, pull it out, then lift the lid.'] },
   { pose: 'happy', art: ART.slip, lines: ['Inside is a slip of paper with a code word.', "Type it in here. That's how I know you opened the right box."] },
-  { pose: 'shocked', lines: ['Stuck? Tap Hint. A hint costs a few points. Opening the WRONG box costs a lot more!', 'Your points add up to a secret rank on Dec 24. {me} has promised prizes.'] },
+  { pose: 'shocked', lines: ['Stuck? Tap Hint. A hint costs a few points. Opening the WRONG box costs a lot more!', 'Your points add up to a secret rank at the very end. {me} has promised prizes.'] },
   { pose: 'thinking', art: ART.phone, lines: ['Your game is saved on this phone automatically.', 'The SAVE CODE is only a backup, for moving to another phone. You can ignore it until then.'] },
   { pose: 'shocked', art: ART.map, lines: ['Now… a small problem. The first TEN days of the calendar are missing.', "Captain Frostbeard took them and buried them as treasure. But he dropped his map…"] },
 ];

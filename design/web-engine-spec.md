@@ -496,3 +496,48 @@ The playtest saw the page scroll while a jigsaw piece was being dragged. While a
 | `treasureFound` | "WE FOUND IT! I mean YOU found it. I supervised." |
 
 Remove every mention of candy tokens.
+
+---
+
+## 11. Revision 3: the calendar runs to Dec 25
+
+Added 2026-12-11 at the owner's request ("there has to be a 25"). **This section overrides every earlier count.**
+
+### 11.1 Entries
+
+There are now **20 entries**: `A1`–`A5`, then `D11`–`D25` (15 days). Sixteen boxes. Base maximum 5 × 60 + 15 × 100 = **1800**; rank thresholds are still 85 % and 65 % of the base maximum. `progress` runs 0 to 20, and "finished" means `progress = 20` everywhere it used to mean 19.
+
+| id | title | motif id / name / emoji | code | box | date | slip line |
+|---|---|---|---|---|---|---|
+| D24 | Pip's Fairy Lights | crown / Crown / 👑 | ICICLE | M | 2026-12-24 | Fit for a queen. Wear it at dinner. |
+| D25 | This Is Us | heart / Heart / ❤️ | TOASTY | L | 2026-12-25 | The best one was never in a box. |
+
+`D25` is the former `D24` ("This Is Us") moved unchanged in content; `D24` is a new game (`design/puzzles/days20-24.md`, revision 2 note at its end). All other entries are unchanged. Box-size counts are now 5 S, 7 M, 3 L, 1 XL. One new 16 × 16 motif icon: crown.
+
+The results ceremony follows `D25`. Day 24's texts must not mention results; Day 25's do.
+
+### 11.2 Save code, version 2
+
+Still 120 bits, 24 characters. Chapters never have a bonus, so their flags are dropped to make room for the extra entry:
+
+| Bits | Field |
+|---|---|
+| 4 | version = 2 |
+| 5 | `progress` (0–20) |
+| 20 × 4 | per entry in order: `hints` (2 bits), `wrong` (2 bits) |
+| 15 | `bonus` flag for each day `D11`…`D25` in order |
+| 16 | CRC-16/CCITT-FALSE over the first 104 bits |
+
+Version 1 codes are no longer accepted: they get the message "That code is from an older version of the game. Ask {me} for help." (No real player has one.)
+
+### 11.3 Stored state
+
+`glfi.v1` keeps its key. On load, a stored state that lacks `D25` gains it with zeros; nothing else changes. (A device that had "finished" at 19 simply finds Day 25 waiting.)
+
+### 11.4 Screens and wording
+
+- Home board: fifteen day tiles, 11 to 25, four columns (the last row has three).
+- Opening show, card 6: replace "a secret rank on Dec 24" with "a secret rank at the very end".
+- GM answer key and printable sheet: 20 rows, 16 slips. Results preview and inspector use 1800.
+- Validator: 20 entries, 16 boxes, sizes 5 / 7 / 3 / 1.
+- Tests: update the save-code tests for version 2 (same cases), and the scoring tests for the new maximum.

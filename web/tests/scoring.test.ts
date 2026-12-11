@@ -6,8 +6,8 @@ import { syntheticSave } from '../src/ui/results';
 const es = (hints: number, wrong: number, bonus = false) => ({ hints: hints as 0, wrong: wrong as 0, bonus });
 
 describe('scoring', () => {
-  it('base maximum is 1700', () => {
-    expect(baseMax(entries)).toBe(1700);
+  it('base maximum is 1800', () => {
+    expect(baseMax(entries)).toBe(1800);
   });
   it('hint costs are cumulative 10, 10, 20', () => {
     expect(entryScore(100, es(1, 0), true)).toBe(90);
@@ -31,12 +31,12 @@ describe('scoring', () => {
     expect(entryScore(100, es(2, 1), false)).toBe(0);
   });
   it('rank boundaries at exactly 85 % and 65 %', () => {
-    expect(rankFor(1445, 1700)).toBe('S'); // 0.85 * 1700
-    expect(rankFor(1444, 1700)).toBe('A');
-    expect(rankFor(1105, 1700)).toBe('A'); // 0.65 * 1700
-    expect(rankFor(1104, 1700)).toBe('B');
-    expect(rankFor(0, 1700)).toBe('B');
-    expect(rankFor(1800, 1700)).toBe('S');
+    expect(rankFor(1530, 1800)).toBe('S'); // 0.85 * 1800
+    expect(rankFor(1529, 1800)).toBe('A');
+    expect(rankFor(1170, 1800)).toBe('A'); // 0.65 * 1800
+    expect(rankFor(1169, 1800)).toBe('B');
+    expect(rankFor(0, 1800)).toBe('B');
+    expect(rankFor(1900, 1800)).toBe('S');
   });
   it('total sums solved entries only', () => {
     const save = { progress: 2, entries: entries.map(() => es(0, 0)) };
@@ -44,7 +44,7 @@ describe('scoring', () => {
   });
   it('GM synthetic saves land on their rank', () => {
     for (const r of ['B', 'A', 'S'] as const) {
-      expect(rankFor(totalScore(entries, syntheticSave(r)), 1700)).toBe(r);
+      expect(rankFor(totalScore(entries, syntheticSave(r)), baseMax(entries))).toBe(r);
     }
   });
 });

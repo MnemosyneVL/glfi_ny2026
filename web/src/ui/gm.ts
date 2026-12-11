@@ -7,7 +7,7 @@ import { decodeSave, decodeMessages, formatCode, normaliseSaveInput } from '../s
 import { gmSession } from '../state/session';
 import { realToday, shortDate } from '../state/clock';
 import { freshState, type EntryState } from '../state/store';
-import { h } from './dom';
+import { fillVars, h } from './dom';
 import { go, real, renderBanners } from './app';
 import { confirmSheet, saveCodeBox, toast } from './widgets';
 
@@ -101,7 +101,7 @@ export function renderGm(root: HTMLElement) {
         e.preventDefault();
         out.innerHTML = '';
         const r = decodeSave(codeIn.value);
-        if (!r.ok) out.append(h('p.penalty', {}, decodeMessages[r.error]));
+        if (!r.ok) out.append(h('p.penalty', {}, fillVars(decodeMessages[r.error])));
         else out.append(h('p.mono', {}, formatCode(normaliseSaveInput(codeIn.value))), inspectTable(r.save));
       },
     }, codeIn, h('button.btn', { type: 'submit' }, 'Inspect')),

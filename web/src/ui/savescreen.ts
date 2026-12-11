@@ -3,7 +3,7 @@ import { sfx } from '../audio/sfx';
 import { decodeSave, decodeMessages, formatCode, normaliseSaveInput } from '../state/savecode';
 import { freshState, type GameState } from '../state/store';
 import { totalScore } from '../state/scoring';
-import { h, line } from './dom';
+import { fillVars, h, line } from './dom';
 import { go, muteButton, real, totalOf } from './app';
 import { confirmSheet, pipSays, saveCodeBox } from './widgets';
 
@@ -67,7 +67,7 @@ export function renderLoad(root: HTMLElement, rawIn: string) {
   if (!res.ok) {
     sfx.play('bad');
     page.append(
-      pipSays([decodeMessages[res.error]], { pose: 'thinking', compact: true }),
+      pipSays([fillVars(decodeMessages[res.error])], { pose: 'thinking', compact: true }),
       h('p.savecode-raw', {}, normaliseSaveInput(raw) || '(empty)'),
       codeInputForm('Try this one', (c) => go(`#/load/${encodeURIComponent(c)}`)),
       h('button.btn', { onclick: () => go('#/') }, 'Back to the calendar'),

@@ -96,3 +96,14 @@ Specs with every rule and line of text: [days12-15.md](design/puzzles/days12-15.
 - **Day 21** uses film titles only, with emoji chosen to avoid joined sequences and flags that some phones do not draw.
 - **Day 22** always shows a small picture of the goal; easy mode adds tile numbers and a "Show me a move" button backed by a solver.
 - **Day 24** ends on a note from the owner and then leads into the results ceremony.
+
+### A Day 25 is added (2026-12-11)
+
+The owner needs the calendar to run to Dec 25 ("there has to be a 25"). They leave for the UK early on the 24th, so the last boxes will be opened on the 23rd with "Play it early", or in January; missed days stay open with no penalty.
+
+- **Sixteen boxes, twenty entries, 1800 points.** One more M box (mix: 5 S, 7 M, 3 L, the chest). 62 keys needed; 68 are printed.
+- **"This Is Us" (heart) moves to Day 25**, so the personal finale and the results ceremony stay at the very end.
+- **Day 24 is a new short game, "Pip's Fairy Lights":** tap nineteen numbered lights in order and they draw a crown. Short on purpose, since days 24 and 25 will probably be played back to back.
+- **The sixteenth motif is a crown:** easy to draw, used nowhere else in the games, and a nod to the paper crowns in British Christmas crackers. Its code is ICICLE.
+- **Save code version 2:** still 24 characters. The five chapters never have a bonus star, so their bonus bits were dropped to make room for the extra day. Version 1 codes are rejected; nobody but the owner had one.
+- **Brim:** the owner prints boxes and lids with a brim against lifting, and keys without. A brim on a key would fuse its spring slots.
