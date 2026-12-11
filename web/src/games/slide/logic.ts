@@ -8,6 +8,15 @@ export const SOLVED: State = [0, 1, 2, 3, 4, 5, 6, 7, 8];
 
 export const isSolved = (s: State) => s.every((v, i) => v === i);
 
+/**
+ * Solved means the picture is right (days20-24 revision 4): every cell shows what the
+ * finished picture has there. `keys[t]` is the pixel content of tile t; tiles that look
+ * identical are interchangeable.
+ */
+export function pictureSolved(s: State, keys: string[]): boolean {
+  return s.every((tile, pos) => keys[tile] === keys[pos]);
+}
+
 /** Cells next to the gap (single-tile moves). */
 export function neighbours(s: State): number[] {
   const g = s.indexOf(GAP);

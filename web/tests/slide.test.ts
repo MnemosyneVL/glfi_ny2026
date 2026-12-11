@@ -62,3 +62,27 @@ describe('Day 22 regression: every tile in the gap\'s row or column slides', () 
     expect(css).toMatch(/\.sl-ninth \{[^}]*pointer-events: none/);
   });
 });
+
+import { CELL_KEYS, reindeerCell } from '../src/games/slide/art';
+import { pictureSolved } from '../src/games/slide/logic';
+describe('Day 22 revision 4: every tile is unmistakable', () => {
+  it('every pair of cells differs in at least 25 % of its pixels', () => {
+    const cells = Array.from({ length: 9 }, (_, i) => reindeerCell(i % 3, Math.floor(i / 3)).rows.join(''));
+    for (let a = 0; a < 9; a++)
+      for (let b = a + 1; b < 9; b++) {
+        let diff = 0;
+        for (let k = 0; k < 256; k++) if (cells[a][k] !== cells[b][k]) diff++;
+        expect(diff / 256, `cells ${a} and ${b}`).toBeGreaterThanOrEqual(0.25);
+      }
+  });
+  it('the solved check accepts a swap of two cells only if their pixels are identical', () => {
+    const solved = [0, 1, 2, 3, 4, 5, 6, 7, 8];
+    expect(pictureSolved(solved, CELL_KEYS)).toBe(true);
+    const swapped = [1, 0, 2, 3, 4, 5, 6, 7, 8];
+    expect(pictureSolved(swapped, CELL_KEYS)).toBe(false);
+    // with two identical-looking tiles, swapping them counts as solved
+    const keys = [...CELL_KEYS];
+    keys[1] = keys[0];
+    expect(pictureSolved(swapped, keys)).toBe(true);
+  });
+});

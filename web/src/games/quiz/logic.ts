@@ -26,6 +26,11 @@ export function easyKeep(answer: number, count: number, seed: number): number {
   return wrong[Math.floor(mulberry32(seed * 7 + 3)() * wrong.length)];
 }
 
+/** What each letter tile shows: its letter once lit, a blank "?" before (days12-15 revision 2). */
+export function tileTexts(word: string, lit: number): string[] {
+  return [...word].map((ch, i) => (i < lit ? ch : '?'));
+}
+
 /** How many letters of the word are lit after `done` questions (2, 4, 6, 8 -> 1, 2, 3, 4). */
 export function litLetters(done: number, questions: number, letters: number): number {
   return Math.floor((done * letters) / questions);

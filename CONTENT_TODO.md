@@ -1,19 +1,16 @@
 # Personal details to fill in
 
-Everything personal lives in one file: `web/src/content/personal.ts`. Each field is marked `TODO(personal)` and currently holds a playable placeholder. You can either edit that file yourself, or send me the answers and I will put them in.
+Everything personal lives in one file: `web/src/content/personal.ts`. Nothing in it is required any more. You can edit that file yourself, or send me new text and I will put it in.
 
 Reminder: the repository is public, so anything you put here can be read in the source by someone who goes looking.
 
-## 1. Names (used everywhere)
+## 1. Names: settled
 
-| Field | Placeholder now | What to give me |
-|---|---|---|
-| `herName` | Player One | What Pip should call her |
-| `myName` | your favourite person | How Pip should refer to you ("the boxes ___ gave you") |
+Pip calls her "Player One" and refers to you as "your favourite person". The owner chose to keep these (2026-12-11).
 
-## 2. Closing message (results ceremony, after the rank)
+## 2. Closing message: optional
 
-`closingMessage`: a few short lines from you, shown one at a time at the very end, after the Day 25 box.
+`closingMessage` is shown at the very end of the results ceremony. It currently holds four lines in Pip's voice, with nothing invented about the two of you. Replace them with your own words if you want a personal ending.
 
 ## 3. Optional
 

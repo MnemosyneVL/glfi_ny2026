@@ -45,7 +45,8 @@ export const createUnwrap: GameFactory = (ctx) => {
   const handle = h('button.uw-handle', { type: 'button', 'aria-label': 'Lift the lid' }, '▲');
   lid.append(handle);
   const light = h('div.uw-light');
-  const heart = h('div.uw-heart', { html: spriteSvg(motifSprites.heart, 96) });
+  // the day's own motif is only put in the page once the game is finished (no hidden leak)
+  const heart = h('div.uw-heart');
   const bubbles = Array.from({ length: 16 }, (_, i) => h('button.uw-bubble', { type: 'button', 'aria-label': `Bubble ${i + 1}` }));
   const wrap = h('div.uw-wrap.hidden', {}, ...bubbles);
   const paper = h('canvas.uw-paper');
@@ -142,6 +143,7 @@ export const createUnwrap: GameFactory = (ctx) => {
     wrap.classList.add('away');
     lid.classList.add('fly');
     paint();
+    heart.innerHTML = spriteSvg(motifSprites.heart, 96);
     t.later(() => {
       present.classList.add('open');
       ctx.sfx.play('good');

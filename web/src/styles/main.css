@@ -556,3 +556,6 @@ body.wide { background: #fff; }
 /* engine spec 12.2: two choices side by side, equal width, at least 60 px tall */
 .two-choices { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
 .two-choices .btn { min-height: 60px; width: 100%; line-height: 1.2; }
+/* engine spec 13: replay banner, calm, not red */
+.banner.replay { background: var(--panel-2); color: var(--snow); font-weight: 700; }
+.now-replay { margin: 0; font-size: 15px; }

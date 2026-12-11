@@ -570,3 +570,17 @@ If a puzzle turns out to be broken on her phone, she must not lose points or get
 - **`A1`–`A4`:** the chapter is solved outright with `hints` reset to 0, and the result stage shows.
 - Pip: "MAYDAY received! Skipping this one. No points lost." / "Tell {me} what went wrong, so it can be fixed."
 - The rescue code is checked before box codes, is not a box code (the validator fails if it equals one), works in the sandbox too, and is listed in the GM answer key and at the top of the printable sheet.
+
+---
+
+## 13. Revision 5: replay (2026-12-11)
+
+The owner wants her to be able to show the calendar off afterwards: every minigame must stay playable once its day is done.
+
+- **Any solved entry can be replayed, as often as she likes, with nothing at stake.** Replay runs the entry's game on a throwaway copy of the state, the same mechanism as the GM sandbox, so it cannot change her score, hints, progress or save code.
+- **Where:** the read-only result screen of a solved entry (reached by tapping its tile) gets a primary button **"Play it again"**. On the treasure map, once a stop is reached, tapping that stop opens that chapter's result screen, with the same button; the map tile's own tap target still opens the current chapter (or A5's result when the hunt is done).
+- **What replay looks like:** a slim banner "Just for fun: this doesn't change your score." (styled like the sandbox banner, but `--panel-2`, not red, and without the "Finish puzzle now" shortcut). Pip's intro is skipped: the game starts straight away.
+- **Inside replay:** hints are free and all three texts can be read; easy mode can be switched on from hint 2 as usual; the "I have a code" button is hidden. When the game is finished, the reveal picture and `revealText` are shown, with two buttons: **"Again"** (restart the same game) and **"Back to the calendar"**. No code step, no points, no save code.
+- Bonus objectives still announce themselves in replay ("Bonus star!") but nothing is stored.
+- **Home:** when `progress = 20`, the Now card gains a second line under "See your results": "Every game is still here. Tap any day to play it again."
+- Pip line `replay`: "An encore! Go on, show them how it's done."

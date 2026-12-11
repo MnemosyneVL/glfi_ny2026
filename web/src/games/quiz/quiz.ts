@@ -4,7 +4,7 @@ import { pipSays } from '../../ui/widgets';
 import { motifSvg } from '../../art/motifs';
 import { personal } from '../../content/personal';
 import { timerBag, shake } from '../adventure/shared';
-import { easyKeep, litLetters, shuffledOptions, type QuizQuestion } from './logic';
+import { easyKeep, litLetters, shuffledOptions, tileTexts, type QuizQuestion } from './logic';
 
 // Day 13: Pip's Christmas Quiz (design/puzzles/days12-15.md, revision 2).
 
@@ -26,17 +26,22 @@ export const createQuiz: GameFactory = (ctx) => {
   let done = false;
   let answered = false;
 
-  const letters = [...cfg.word].map((ch) => h('span.qz-letter', {}, ch));
+  // unlit tiles are blank: no letter in the DOM or in any label until it lights
+  const letters = tileTexts(cfg.word, 0).map((t) => h('span.qz-letter', {}, t));
   const word = h('div.qz-word', { 'aria-label': 'The hidden word' }, ...letters);
   const label = h('p.qz-label');
   const question = h('h2.qz-question');
   const options = h('div.qz-options');
   const reply = h('div.qz-reply');
   const next = h('button.btn.primary.hidden', { type: 'button', onclick: () => { ctx.sfx.play('tap'); idx++; show(); } }, 'Next');
-  const bell = h('div.qz-bell.hidden', { html: motifSvg('bell', 112) });
+  // the day's own motif is only put in the page once the game is finished (no hidden leak)
+  const bell = h('div.qz-bell.hidden');
   root.append(word, label, question, options, reply, next, bell);
 
-  const paintLetters = (n: number) => letters.forEach((l, i) => l.classList.toggle('lit', i < n));
+  const paintLetters = (n: number) => {
+    const texts = tileTexts(cfg.word, n);
+    letters.forEach((l, i) => { l.classList.toggle('lit', i < n); l.textContent = texts[i]; });
+  };
 
   let buttons: HTMLButtonElement[] = [];
   let rightBtn: HTMLButtonElement | null = null;
@@ -111,6 +116,7 @@ export const createQuiz: GameFactory = (ctx) => {
       question.textContent = '';
       options.innerHTML = '';
       reply.innerHTML = '';
+      bell.innerHTML = motifSvg('bell', 112);
       bell.classList.remove('hidden');
       bell.classList.add('ring');
       // three rising notes

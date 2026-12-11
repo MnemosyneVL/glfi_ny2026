@@ -2,8 +2,8 @@ import type { GameFactory } from '../types';
 import { h } from '../../ui/dom';
 import { spriteSvg } from '../../art/sprite';
 import { timerBag } from '../adventure/shared';
-import { reindeerCell, reindeerPicture } from './art';
-import { GAP, isSolved, N, nextMove, shuffle, slide, type State } from './logic';
+import { CELL_KEYS, reindeerCell, reindeerPicture } from './art';
+import { GAP, N, nextMove, pictureSolved, shuffle, slide, type State } from './logic';
 
 // Day 22: Slide Puzzle (design/puzzles/days20-24.md).
 
@@ -62,7 +62,7 @@ export const createSlide: GameFactory = (ctx) => {
     tiles.forEach((b) => b.classList.remove('pulse'));
     ctx.sfx.play('tap');
     paint();
-    if (isSolved(state)) finish();
+    if (pictureSolved(state, CELL_KEYS)) finish();
   }
 
   function showMove() {

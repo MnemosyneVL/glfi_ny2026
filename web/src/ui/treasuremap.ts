@@ -48,7 +48,8 @@ export function treasureMapSvg(solved: number, animateLast = false): string {
     const isCur = i === solved && !done;
     const icon = ch[i]?.stop?.icon ?? 'chest';
     const sprite = i === 4 && done ? chestOpen : stopSprites[icon];
-    s += `<g class="tstop${reached ? ' reached' : isCur ? ' current' : ' ahead'}">`;
+    s += `<g class="tstop${reached ? ' reached' : isCur ? ' current' : ' ahead'}"${reached ? ` data-chapter="${i + 1}"` : ''}>`;
+    if (reached) s += `<circle cx="${p.x}" cy="${p.y}" r="24" fill="transparent"/>`; // a generous tap target
     if (isCur) s += `<circle class="tring" cx="${p.x}" cy="${p.y}" r="22" fill="none" stroke="#E5484D" stroke-width="3"/>`;
     s += `<circle cx="${p.x}" cy="${p.y}" r="18" fill="#F3E3B5" stroke="${INK}" stroke-width="1.5"/>`;
     if (sprite) s += spriteSvg(sprite, 24, `x="${p.x - 12}" y="${p.y - 12}"`);

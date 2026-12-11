@@ -26,6 +26,7 @@ export const pipLines = {
   codeVaultEarly: ["The chest?! We haven't even found the X yet! Lid back on, treasure hunter."],
   saveHelp: ['This code is your whole game. Type it on another device and carry on there.'],
   sandbox: ['SANDBOX: nothing is saved.'],
+  replay: ["An encore! Go on, show them how it's done."],
   rescue: ['MAYDAY received! Skipping this one. No points lost.', 'Tell {me} what went wrong, so it can be fixed.'],
 };
 

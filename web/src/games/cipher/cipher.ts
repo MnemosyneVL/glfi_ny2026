@@ -75,7 +75,8 @@ export const createCipher: GameFactory = (ctx) => {
     const card = h('div.card.cw-card', {}, h('p.cw-label', {}, `Line ${i + 1}`, tick), codedEl, plainEl, crib, lock);
     return { card, plainEl, crib, lock };
   });
-  const snowman = h('div.cw-snowman', { html: spriteSvg(motifSprites.snowman, 72) });
+  // the day's own motif is only put in the page once the game is finished (no hidden leak)
+  const snowman = h('div.cw-snowman');
   root.append(wheel, h('div.cw-controls', {}, left.b, right.b), ...cards.map((c) => c.card), snowman);
 
   function paint() {
@@ -116,6 +117,7 @@ export const createCipher: GameFactory = (ctx) => {
     left.stop();
     right.stop();
     paint();
+    snowman.innerHTML = spriteSvg(motifSprites.snowman, 72);
     snowman.classList.add('up');
     ctx.sfx.play('good');
     t.later(() => ctx.complete(), ctx.reducedMotion ? 400 : 1400);

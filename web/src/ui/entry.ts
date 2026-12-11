@@ -25,7 +25,7 @@ export function renderEntry(
   root: HTMLElement,
   index: number,
   session: Session,
-  opts: { sandbox: boolean; back: string },
+  opts: { sandbox: boolean; back: string; replay?: boolean },
 ): () => void {
   const e = entries[index];
   const st = () => session.state;
@@ -45,7 +45,8 @@ export function renderEntry(
   // ---------- top bar ----------
   const worth = h('div.worth-chip');
   const paintWorth = () => {
-    if (solved()) worth.textContent = `Earned ${entryScore(base, es(), true)}`;
+    if (opts.replay) worth.textContent = 'Just for fun';
+    else if (solved()) worth.textContent = `Earned ${entryScore(base, es(), true)}`;
     else worth.innerHTML = `Worth <b>${available(base, es())}</b> right now`;
   };
   const label = e.kind === 'day' ? `Day ${e.number}` : `Chapter ${e.number}`;
@@ -58,7 +59,7 @@ export function renderEntry(
     h('div.bar-row', {},
       worth,
       h('button.btn.small.hint-btn', { onclick: () => openHints() }, '💡 Hint'),
-      h('button.btn.small.code-btn', { onclick: () => openCodeSheet() }, '🔑 I have a code'),
+      opts.replay ? null : h('button.btn.small.code-btn', { onclick: () => openCodeSheet() }, '🔑 I have a code'),
     ),
   );
   paintWorth();
@@ -72,6 +73,7 @@ export function renderEntry(
       h('button.btn.tiny', { onclick: () => finishNow() }, 'Finish puzzle now'),
     ));
   }
+  if (opts.replay) root.append(h('div.banner.replay', {}, "Just for fun: this doesn't change your score."));
   root.append(stageEl);
 
   // ---------- stages ----------
@@ -127,6 +129,7 @@ export function renderEntry(
 
   function onComplete(result?: { bonus?: boolean }) {
     if (!alive || stage !== 'play') return;
+    if (opts.replay) return showReplayEnd(!!result?.bonus && !!e.bonus);
     if (result?.bonus && e.bonus) {
       es().bonus = true;
       session.commit();
@@ -276,7 +279,7 @@ export function renderEntry(
         h('div.motif-big', { html: motifSvg(e.motif?.id ?? '', 96) }),
         h('h2.entry-title', {}, fresh ? 'Solved!' : `${label}: solved`),
       ];
-      if (done && !opts.sandbox) {
+      if (done && !opts.sandbox && index === entries.length - 1) {
         buttons = [h('p.next-line', {}, 'That was the last box. One thing left…'),
           h('button.btn.primary.big', { onclick: () => go('#/results') }, 'See your results'), back];
       } else {
@@ -285,8 +288,15 @@ export function renderEntry(
       }
     }
 
+    // engine spec 13: a solved entry can be replayed for fun from its read-only result
+    const again = !fresh && !opts.sandbox && !opts.replay
+      ? h('div.stack', {},
+          pipSays([line('replay')], { pose: 'cheering', compact: true }),
+          h('button.btn.primary.big', { type: 'button', onclick: () => go(`#/replay/${e.id}`) }, 'Play it again'))
+      : null;
     const body = h('section.result', {},
       ...top,
+      again,
       table,
       h('p.total-line', {}, 'Total score: ', h('b', {}, `${totalOf(st())}`)),
       isPlainChapter || done ? null : whatsNext(),
@@ -298,6 +308,30 @@ export function renderEntry(
       sfx.play('solve');
       confetti();
     }
+  }
+
+  /** Replay (engine spec 13): the reveal picture and text, "Again" and "Back to the calendar". Nothing is stored. */
+  function showReplayEnd(bonus: boolean) {
+    stage = 'reveal';
+    stageEl.classList.remove('playing');
+    stageEl.classList.add('scroll', 'revealed');
+    const picture = e.kind === 'chapter' && !e.code
+      ? h('div.map-card', {}, treasureMapEl(e.number))
+      : h('div.motif-big', { html: motifSvg(e.motif?.id ?? '', 112) });
+    const panel = h('section.reveal', {},
+      picture,
+      ...e.revealText.map((t) => h('p.reveal-text', {}, fillVars(t))),
+      bonus ? h('p.next-line', {}, 'Bonus star!') : null,
+      h('div.two-choices', {},
+        h('button.btn', { type: 'button', onclick: () => go(opts.back) }, 'Back to the calendar'),
+        h('button.btn.primary', { type: 'button', onclick: () => { sfx.play('tap'); showPlay(); } }, 'Again'),
+      ),
+    );
+    stageEl.append(panel);
+    sfx.play('good');
+    requestAnimationFrame(() =>
+      stageEl.scrollTo({ top: Math.max(0, panel.offsetTop - stageEl.clientHeight * 0.4), behavior: reducedMotion() ? 'auto' : 'smooth' }),
+    );
   }
 
   function finishNow() {
@@ -319,16 +353,16 @@ export function renderEntry(
         if (i < taken) list.append(h('li.hint.taken', {}, h('span.hint-name', {}, HINT_NAMES[i]), h('p', {}, fillVars(hint.text))));
       });
       if (taken) sheet.body.append(list);
-      if (solved()) {
+      if (solved() && !opts.replay) {
         sheet.body.append(h('p.muted', {}, taken ? 'Already solved: no more hints needed.' : 'Solved without a single hint. Show-off.'));
         return;
       }
       if (taken < 3) {
         const step = taken as 0 | 1 | 2;
-        const price = config.hintCost[step];
+        const price = opts.replay ? 0 : config.hintCost[step];
         sheet.body.append(
           h('div.hint-next', {},
-            h('p', {}, h('b', {}, HINT_NAMES[step]), ` costs ${price} points.`),
+            h('p', {}, h('b', {}, HINT_NAMES[step]), opts.replay ? ': free in a replay.' : ` costs ${price} points.`),
             h('button.btn.primary', {
               onclick: () => {
                 es().hints = (step + 1) as 1 | 2 | 3;
@@ -343,13 +377,13 @@ export function renderEntry(
                 paintWorth();
                 paint();
               },
-            }, `Show me (−${price})`),
+            }, opts.replay ? 'Show me' : `Show me (−${price})`),
           ),
         );
       } else {
         sheet.body.append(h('p.muted', {}, "That's every hint I have!"));
       }
-      sheet.body.append(pipSays([line('hintUpsell')], { pose: 'thinking', compact: true }));
+      if (!opts.replay) sheet.body.append(pipSays([line('hintUpsell')], { pose: 'thinking', compact: true }));
     };
     paint();
   }
@@ -466,6 +500,10 @@ export function renderEntry(
   }
 
   async function start() {
+    if (opts.replay) {
+      showPlay(); // no intro, no date gate: the game starts straight away
+      return;
+    }
     if (solved()) {
       showResult();
       return;

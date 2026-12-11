@@ -120,3 +120,11 @@ The owner tested everything except the low-risk text games.
 - **Day 17:** judged too easy; a stopgap now, a redesign is in TODO.md.
 - **Day 21:** no change needed. Wrong titles grey out and she retries for free until she has all six.
 - **Day 25 "This Is Us" is dropped.** The owner: "This is not our anniversary, it's Christmas." The relationship timeline came from the original brief's "This Is Us" finale, with invented placeholder dates. It is replaced by **"Christmas Morning"**: she unwraps one last present from Pip (scratch off the paper, pop the bubble wrap, lift a stuck lid) and a heart rises. No personal content needed. The heart motif, code and box stay.
+
+### Third round of owner feedback (2026-12-11)
+
+- **Names stay "Player One" and "your favourite person"** (owner's choice). The ceremony's closing message is four lines in Pip's voice; nothing personal is required any more.
+- **Replay:** every solved entry has "Play it again". It runs on a throwaway copy of the state (the sandbox mechanism), so score, progress and save code cannot change. The owner wants her to be able to show the calendar off afterwards.
+- **Day 22:** "solved" compares the picture, not tile identity, and the picture was redrawn with one large landmark per tile, after the owner found two tiles hard to tell apart.
+- **Day 13:** unlit letters are blank "?" tiles; the dark letters were readable and gave the answer away. A sweep of the other games removed four motif pictures that were in the page (hidden) before the game was finished.
+- **Motifs that are visible during play by design** (snowflakes to catch, stars to collect, the reindeer guide picture, the stocking pickers, the bare candy cane) stay: the brief allows entering the code before the puzzle is finished, and these games are about doing, not guessing.

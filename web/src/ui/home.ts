@@ -33,7 +33,10 @@ export function renderHome(root: HTMLElement) {
     pipLine = line('homeDone');
     pose = 'cheering';
     nowText = 'You finished the whole calendar!';
-    nowBtn = h('button.btn.primary.big', { onclick: () => go('#/results') }, 'See your results');
+    nowBtn = h('div.stack', {},
+      h('button.btn.primary.big', { onclick: () => go('#/results') }, 'See your results'),
+      h('p.muted.center.now-replay', {}, 'Every game is still here. Tap any day to play it again.'),
+    );
   } else if (p < 5) {
     pipLine = line('homeHunt');
     nowText = `Next stop on the treasure trail: ${cur.stop?.name ?? cur.title}.`;
@@ -67,7 +70,13 @@ export function renderHome(root: HTMLElement) {
   const advTarget = entries[p < 5 ? p : 4];
   const adv = h('button.tile.map-tile' + (p < 5 ? '.current-map' : ''), {
     'aria-label': `The Hunt for Frostbeard's Treasure. ${mapCaption(solvedCh)}`,
-    onclick: () => { sfx.play('tap'); go(entryRoute(advTarget)); },
+    onclick: (ev: Event) => {
+      sfx.play('tap');
+      // a reached stop opens that chapter's result (engine spec 13); anywhere else opens the current chapter
+      const stop = (ev.target as Element).closest?.('[data-chapter]');
+      const n = stop ? Number(stop.getAttribute('data-chapter')) : 0;
+      go(n && n <= solvedCh ? entryRoute(entries[n - 1]) : entryRoute(advTarget));
+    },
   },
     h('span.map-days', {}, 'Days 1–10'),
     h('span.map-title', {}, "The Hunt for Frostbeard's Treasure"),

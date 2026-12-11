@@ -29,3 +29,16 @@ describe('Day 13 quiz', () => {
     }
   });
 });
+
+import { tileTexts } from '../src/games/quiz/logic';
+describe('Day 13: the unlit letters are not readable', () => {
+  it('before any answer the tiles show none of the word\'s letters', () => {
+    const tiles = tileTexts('BELL', 0);
+    expect(tiles).toEqual(['?', '?', '?', '?']);
+    for (const ch of 'BEL') expect(tiles.join('')).not.toContain(ch);
+  });
+  it('a tile shows its letter only once it lights', () => {
+    expect(tileTexts('BELL', 1)).toEqual(['B', '?', '?', '?']);
+    expect(tileTexts('BELL', 4)).toEqual(['B', 'E', 'L', 'L']);
+  });
+});

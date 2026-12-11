@@ -55,7 +55,8 @@ export const createSimon: GameFactory = (ctx) => {
   // ---- staff ----
   const staffNotes = h('div.sm-notes');
   const staff = h('div.sm-staff', {}, ...Array.from({ length: 5 }, () => h('span.sm-line')), staffNotes);
-  const bigNote = h('div.sm-bignote', { html: spriteSvg(motifSprites.note, 96) });
+  // the day's own motif is only put in the page once the game is finished (no hidden leak)
+  const bigNote = h('div.sm-bignote');
 
   // ---- choir ----
   const singers = VOICES.map((v, i) => {
@@ -191,6 +192,7 @@ export const createSimon: GameFactory = (ctx) => {
     talk.innerHTML = '';
     staff.classList.add('merge');
     t.later(() => {
+      bigNote.innerHTML = spriteSvg(motifSprites.note, 96);
       bigNote.classList.add('on');
       ctx.sfx.play('good');
       t.later(() => ctx.complete({ bonus: bonus && earnsBonus(completed, cfg.bonusAt) }), ctx.reducedMotion ? 400 : 1300);

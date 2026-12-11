@@ -52,6 +52,12 @@ function resolve(path: string, root: HTMLElement): Cleanup {
   if (!a) return renderHome(root);
   if (a === 'intro') return renderIntro(root);
   if (a === 'save') return renderSave(root);
+  if (a === 'replay' && b) {
+    // engine spec 13: replay a solved entry on a throwaway copy of the state (the sandbox mechanism)
+    const i = entries.findIndex((e) => e.id === b.toUpperCase());
+    if (i < 0 || i >= real.state.progress) return go('#/');
+    return renderEntry(root, i, sandboxSession(i), { sandbox: false, replay: true, back: '#/' });
+  }
   if (a === 'results') {
     if (real.state.progress < entries.length) return go('#/');
     const save = { progress: real.state.progress, entries: entries.map((e) => real.state.entries[e.id]) };
