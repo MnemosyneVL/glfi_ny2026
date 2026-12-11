@@ -23,7 +23,7 @@ const day13: Entry = {
       { question: 'What do people traditionally kiss under at Christmas?', options: ['Mistletoe', 'Holly', 'Ivy', 'The fridge light'], answer: 0 },
       { question: 'In "Jingle Bells", what are they dashing through the snow in?', options: ['A one-horse open sleigh', 'A two-reindeer sleigh', 'A second-hand sleigh', 'A snowplough'], answer: 0 },
       { question: 'What did the three wise men bring?', options: ['Gold, frankincense and myrrh', 'Gold, silver and bronze', 'Socks, mostly', 'Milk and biscuits'], answer: 0 },
-      { question: 'Which country is usually credited with starting the Christmas tree tradition?', options: ['Germany', 'Norway', 'Canada', 'Italy'], answer: 0 },
+      { question: 'Which country is usually credited with starting the Christmas tree tradition?', options: ['Germany', 'Norway', 'Canada', 'Italy'], answer: 0, comment: 'Germany! Officially. (But between us: it was actually Alsace.)' },
       { question: 'In the UK, what is the day after Christmas called?', options: ['Boxing Day', 'Wrapping Day', 'Leftovers Day', 'Second Christmas'], answer: 0 },
       { question: "Which of these is NOT one of Santa's reindeer?", options: ['Biscuit', 'Vixen', 'Cupid', 'Prancer'], answer: 0 },
     ],
